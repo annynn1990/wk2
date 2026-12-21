@@ -1315,3 +1315,171 @@ body{
   .host-figure-wrap{width:min(82vw,300px)!important;height:clamp(280px,88vw,380px)!important}
   .host-actions{width:min(82vw,300px)}
 }
+
+
+/* ── Correct stray text already removed from HTML; preserve story/voice copy ── */
+.right-dock{
+  position:relative!important;
+  min-width:0!important;
+  overflow:visible!important;
+}
+.host-stage{
+  position:relative!important;
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  overflow:visible!important;
+  display:block!important;
+}
+.host-figure-wrap{
+  position:absolute!important;
+  right:-42%!important;
+  bottom:64px!important;
+  width:200%!important;
+  height:76vh!important;
+  max-height:760px!important;
+  min-height:0!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  overflow:hidden!important;
+  display:block!important;
+  z-index:1!important;
+  pointer-events:none!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 91%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 91%,transparent 100%)!important;
+}
+.host-figure{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center top!important;
+  transform:none!important;
+  filter:drop-shadow(0 5px 14px rgba(22,19,16,.28))!important;
+}
+.host-figure-wrap figcaption{display:none!important}
+.host-actions{
+  position:absolute!important;
+  z-index:5!important;
+  left:0!important;
+  bottom:10px!important;
+  width:58%!important;
+  display:flex!important;
+  gap:9px!important;
+  padding:0!important;
+}
+.host-action{
+  min-width:0!important;
+  min-height:39px!important;
+  padding:7px 8px!important;
+  font-size:12px!important;
+  letter-spacing:.06em!important;
+}
+.host-live-data{
+  position:absolute!important;
+  z-index:4!important;
+  left:0!important;
+  bottom:62px!important;
+  width:57%!important;
+  height:auto!important;
+  clip:auto!important;
+  clip-path:none!important;
+  overflow:hidden!important;
+  white-space:normal!important;
+  margin:0!important;
+  padding:11px 12px!important;
+  border:1px solid rgba(205,195,180,.58)!important;
+  border-radius:9px!important;
+  background:linear-gradient(145deg,rgba(246,243,236,.9),rgba(226,220,210,.82))!important;
+  box-shadow:0 5px 16px rgba(22,18,14,.18)!important;
+  color:#494139!important;
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
+}
+.host-info-heading,.host-voice-status,.host-story-heading,.host-story-nav{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.host-info-heading strong{font:600 15px var(--serif);color:#55493d}
+.host-live{font-size:9px;color:#74685a}
+.host-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8b9a7b}
+.host-message{margin:6px 0;font:11px/1.65 var(--serif);color:#5c5147}
+.host-voice-status{font-size:9px;color:#81766a;padding:4px 0;border-top:1px solid rgba(130,117,101,.2)}
+.host-story-heading{margin-top:5px;font:600 12px var(--serif);color:#5d5146}
+.host-story-heading span{font-size:9px;font-weight:400;color:#887d71}
+.host-live-data h3{margin:5px 0 3px;font:600 12px var(--serif);color:#51473f}
+.host-live-data #currentStoryText{margin:0;max-height:62px;overflow:auto;font:10px/1.55 var(--serif);color:#665d54}
+.host-live-data .story-progress{height:2px;margin:7px 0 5px;background:rgba(117,102,86,.2)}
+.host-live-data .story-progress span{display:block;height:100%;background:#9b8264}
+.host-story-nav{font-size:9px;color:#7c7064}
+.host-story-nav button{width:22px;height:22px;border:1px solid rgba(135,119,99,.35);border-radius:50%;background:rgba(255,255,255,.5);color:#62564a}
+
+/* Incense is centered over the censer bowl in the source altar artwork. */
+.incense-visual-stack{
+  left:46.6%!important;
+  top:65.8%!important;
+  width:7.2%!important;
+  height:18.5%!important;
+  z-index:8!important;
+  overflow:visible!important;
+  display:block!important;
+}
+.incense-item{
+  position:absolute!important;
+  bottom:0;
+  width:18%!important;
+  height:100%!important;
+  transform:translateX(-50%);
+  display:block!important;
+}
+.incense-layer{
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;
+  bottom:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+  filter:drop-shadow(0 1px 2px rgba(30,20,10,.65))!important;
+}
+.incense-item.is-fallback .incense-fallback-stick{
+  position:absolute;left:50%;bottom:0;width:3px;height:88%;
+  transform:translateX(-50%);border-radius:2px;
+  background:linear-gradient(90deg,#6f281d,#d4a16c 48%,#7a3021);
+  box-shadow:0 0 4px rgba(80,35,20,.5);
+}
+.incense-fallback-smoke{
+  position:absolute;left:50%;bottom:78%;width:18px;height:34px;
+  transform:translateX(-50%);
+  border-left:2px solid rgba(235,235,225,.82);
+  border-radius:50%;
+  filter:blur(1px);
+  animation:incenseSmoke 3s ease-in-out infinite;
+}
+@keyframes incenseSmoke{
+  0%{opacity:.15;transform:translate(-50%,5px) scale(.7)}
+  50%{opacity:.8}
+  100%{opacity:0;transform:translate(-20%,-22px) scale(1.3)}
+}
+@media(max-width:930px){
+  .host-stage{height:auto!important;min-height:600px!important}
+  .host-figure-wrap{
+    right:-22%!important;bottom:96px!important;
+    width:145%!important;height:480px!important;max-height:none!important;
+  }
+  .host-live-data{left:0!important;bottom:92px!important;width:55%!important}
+  .host-actions{left:0!important;bottom:22px!important;width:55%!important}
+  .incense-visual-stack{left:46.6%!important;top:65.8%!important;width:9%!important;height:18%!important}
+}
+@media(max-width:640px){
+  .host-stage{min-height:560px!important}
+  .host-figure-wrap{right:-30%!important;width:155%!important;height:420px!important;bottom:104px!important}
+  .host-live-data{width:58%!important;bottom:98px!important;padding:8px!important}
+  .host-live-data #currentStoryText{max-height:48px!important}
+  .host-actions{width:58%!important;bottom:24px!important;gap:6px!important}
+  .host-action{font-size:10px!important}
+}
