@@ -93,7 +93,7 @@ function stopReading() {
   clearTimeout(storyTimer);
   storyTimer = null;
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  $("readToggle").textContent = "▶ 開始唱念";
+  $("readToggle").textContent = "▶ 朗誦";
   $("voiceStatus").textContent = "語音待命";
   $("hostMessage").textContent = "讓我們靜心聆聽，珍藏每一段曾經的美好。";
   $("readingProgress").classList.remove("progress-active");
@@ -294,10 +294,34 @@ async function loadAll() {
 $("incenseButton").addEventListener("click", async () => {
   const button = $("incenseButton");
   button.disabled = true;
-  const { error } = await supabase.from("memorial_incense").insert({});
-  button.disabled = false;
-  if (error) return toast("捻香未能登記，請稍後再試。", true);
-  toast("已為故人敬上一炷清香。");
+  const originalMarkup = button.innerHTML;
+  button.querySelector(".action-copy b").textContent = "敬香登記中…";
+  try {
+    const { data, error } = await supabase
+      .from("memorial_incense")
+      .insert({})
+      .select("id,created_at")
+      .single();
+    if (error) throw error;
+
+    // Immediately add the successful submission to this screen.
+    // Realtime may deliver the same row moments later; the listener deduplicates by id.
+    if (data) {
+      if (!incense.some(item => item.id === data.id)) {
+        incense = [data, ...incense];
+      }
+    } else {
+      incense = [{ id: "local-" + Date.now(), created_at: new Date().toISOString() }, ...incense];
+    }
+    renderIncense();
+    toast("已為故人敬上一炷清香。");
+  } catch (error) {
+    console.error("Incense registration failed:", error);
+    toast("捻香未能登記，請稍後再試。", true);
+  } finally {
+    button.disabled = false;
+    button.innerHTML = originalMarkup;
+  }
 });
 
 $("offeringForm").addEventListener("submit", async (event) => {
@@ -334,7 +358,7 @@ $("readToggle").addEventListener("click", () => {
   if (speaking) return stopReading();
   if (!stories.length) return toast("目前還沒有投稿故事。");
   speaking = true;
-  $("readToggle").textContent = "Ⅱ 停止唱念";
+  $("readToggle").textContent = "Ⅱ 停止";
   speakCurrentStory();
 });
 $("prevStory").addEventListener("click", () => {
@@ -376,8 +400,10 @@ supabase.channel("memorial-live")
     if (payload.new?.setting_value) setCentralPhoto(payload.new.setting_value);
   })
   .on("postgres_changes", { event: "INSERT", schema: "public", table: "memorial_incense" }, payload => {
-    incense = [payload.new, ...incense].slice(0, 5000);
-    renderIncense();
+    if (!incense.some(item => item.id === payload.new.id)) {
+      incense = [payload.new, ...incense].slice(0, 5000);
+      renderIncense();
+    }
   })
   .subscribe();
 
