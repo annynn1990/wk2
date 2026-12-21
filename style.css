@@ -2186,3 +2186,100 @@ body{
     animation-duration:3.8s!important;
   }
 }
+
+
+/* CODE-DRAWN INCENSE BUNDLE — anchored to censer mouth */
+.incense-visual-stack{
+  left:42.5%!important;
+  top:65.4%!important;
+  width:10%!important;
+  height:10.1%!important;
+  overflow:visible!important;
+  z-index:30!important;
+  pointer-events:none!important;
+}
+.incense-code-stick{
+  position:absolute!important;
+  display:block!important;
+  left:50%;
+  bottom:0!important;
+  height:88%;
+  width:2.8px;
+  transform:translateX(-50%);
+  transform-origin:50% 100%;
+  border-radius:2px 2px 0 0!important;
+  background:linear-gradient(90deg,#54251b 0%,#8d4a2c 22%,#d7a66e 52%,#8d4329 78%,#54251b 100%)!important;
+  box-shadow:0 0 1px rgba(25,12,7,.7)!important;
+}
+.incense-code-stick::before{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:-3px;
+  width:3px;
+  height:4px;
+  transform:translateX(-50%);
+  border-radius:50%;
+  background:#e16b35;
+  box-shadow:0 0 3px 1px rgba(244,116,53,.52),0 0 7px rgba(235,100,43,.22);
+  animation:incenseEmber 2.8s ease-in-out infinite alternate;
+  animation-delay:var(--stick-delay,0s);
+}
+@keyframes incenseEmber{
+  0%{opacity:.62;filter:brightness(.9)}
+  45%{opacity:1;filter:brightness(1.2)}
+  100%{opacity:.74;filter:brightness(1)}
+}
+.incense-generated-smoke{
+  position:absolute!important;
+  left:50%!important;
+  bottom:78%!important;
+  width:24px!important;
+  height:48px!important;
+  transform:translateX(-50%)!important;
+  pointer-events:none!important;
+  opacity:.48!important;
+}
+.incense-generated-smoke::before,
+.incense-generated-smoke::after{
+  content:""!important;
+  position:absolute!important;
+  bottom:0!important;
+  width:10px!important;
+  height:42px!important;
+  border-left:1.2px solid rgba(242,239,229,.62)!important;
+  border-radius:50% 45% 50% 48%!important;
+  filter:blur(.7px)!important;
+  transform-origin:bottom center!important;
+  animation:incenseSmokeRise 5.6s ease-in-out infinite!important;
+}
+.incense-generated-smoke::before{
+  left:7px!important;
+  transform:rotate(8deg)!important;
+}
+.incense-generated-smoke::after{
+  left:13px!important;
+  height:34px!important;
+  opacity:.62!important;
+  animation-delay:-2.8s!important;
+  transform:rotate(-9deg)!important;
+}
+@keyframes incenseSmokeRise{
+  0%{opacity:0;translate:0 7px;scale:.78}
+  22%{opacity:.5}
+  58%{opacity:.22;translate:4px -11px;scale:1.08}
+  100%{opacity:0;translate:8px -27px;scale:1.22}
+}
+@media(max-width:930px){
+  .incense-visual-stack{
+    left:42.5%!important;
+    top:65.4%!important;
+    width:10%!important;
+    height:10.1%!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .incense-generated-smoke::before,
+  .incense-generated-smoke::after,
+  .incense-code-stick::before{animation:none!important}
+}
