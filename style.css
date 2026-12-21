@@ -2111,3 +2111,60 @@ body{
   70%{opacity:.24;translate:5px -10px;scale:1.08}
   100%{opacity:0;translate:8px -24px;scale:1.16}
 }
+
+
+/* NATURAL CANDLE FLAMES — aligned to the original altar image */
+.candle-flame-layer{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  height:100%!important;
+  width:auto!important;
+  aspect-ratio:16 / 9!important;
+  transform:translate(-50%,-50%)!important;
+  z-index:6!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+}
+.candle-flame{
+  position:absolute!important;
+  left:var(--candle-x)!important;
+  top:var(--candle-y)!important;
+  width:.78%!important;
+  height:2.65%!important;
+  transform:translate(-50%,-100%)!important;
+  transform-origin:50% 100%!important;
+  animation:candleFlameWaver var(--flame-duration,2s) ease-in-out infinite!important;
+  animation-delay:var(--flame-delay,0s)!important;
+  filter:drop-shadow(0 0 2px rgba(255,186,79,.64)) drop-shadow(0 0 5px rgba(255,135,35,.34))!important;
+  opacity:.92!important;
+}
+.candle-flame::before{
+  content:""!important;
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  clip-path:polygon(50% 0%,63% 17%,79% 37%,87% 57%,79% 79%,62% 94%,50% 100%,35% 94%,19% 79%,12% 59%,21% 37%,38% 16%)!important;
+  background:radial-gradient(ellipse at 50% 77%,#fffbe0 0 12%,#ffe9a0 23%,#ffc45d 40%,#ff922f 63%,rgba(255,113,34,.12) 82%,transparent 100%)!important;
+  box-shadow:0 0 5px rgba(255,174,61,.5)!important;
+}
+.candle-flame::after{
+  content:""!important;
+  position:absolute!important;
+  left:37%!important;
+  bottom:8%!important;
+  width:26%!important;
+  height:51%!important;
+  border-radius:50% 50% 48% 48%!important;
+  background:linear-gradient(to top,rgba(255,253,217,.15),rgba(255,250,203,.96) 62%,rgba(255,255,232,.72))!important;
+  filter:blur(.35px)!important;
+}
+@keyframes candleFlameWaver{
+  0%,100%{transform:translate(-50%,-100%) rotate(-2deg) scale(.94,1.02);opacity:.82}
+  23%{transform:translate(-50%,-100%) rotate(1.8deg) scale(1.03,.96);opacity:.98}
+  51%{transform:translate(-50%,-100%) rotate(-1deg) scale(.9,1.07);opacity:.88}
+  76%{transform:translate(-50%,-100%) rotate(2.4deg) scale(1.06,.98);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .candle-flame{animation:none!important;opacity:.92!important}
+}
