@@ -3,6 +3,46 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 const config = window.MEMORIAL_CONFIG || {};
 const supabase = createClient(config.supabaseUrl, config.supabaseKey);
 const $ = (id) => document.getElementById(id);
+const memorialBackgroundImage = document.querySelector(".altar-background-image");
+if (memorialBackgroundImage) {
+  const onBackgroundReady = () => fitMemorialArtboard();
+  if (memorialBackgroundImage.complete && memorialBackgroundImage.naturalWidth > 0) {
+    onBackgroundReady();
+  } else {
+    memorialBackgroundImage.addEventListener("load", onBackgroundReady);
+  }
+  window.addEventListener("resize", onBackgroundReady, { passive: true });
+}
+
+
+/* Preserve the full source image ratio. Overlay positions remain percentage-based,
+   so the existing central portrait coordinates are not changed. */
+function fitMemorialArtboard() {
+  const artboard = document.querySelector(".memorial-artboard");
+  const image = document.querySelector(".altar-background-image");
+  if (!artboard || !image || !image.naturalWidth || !image.naturalHeight) return;
+
+  const ratio = image.naturalWidth / image.naturalHeight;
+  const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+  const scale = Math.min(viewportWidth / image.naturalWidth, viewportHeight / image.naturalHeight);
+  const width = Math.round(image.naturalWidth * scale);
+  const height = Math.round(image.naturalHeight * scale);
+
+  artboard.style.setProperty("position", "absolute", "important");
+  artboard.style.setProperty("width", width + "px", "important");
+  artboard.style.setProperty("height", height + "px", "important");
+  artboard.style.setProperty("aspect-ratio", image.naturalWidth + " / " + image.naturalHeight, "important");
+  artboard.style.setProperty("left", "50%", "important");
+  artboard.style.setProperty("top", "50%", "important");
+  artboard.style.setProperty("transform", "translate(-50%,-50%)", "important");
+
+  image.style.setProperty("width", "100%", "important");
+  image.style.setProperty("height", "100%", "important");
+  image.style.setProperty("object-fit", "contain", "important");
+  image.style.setProperty("object-position", "center center", "important");
+}
+
 const money = (value) => new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 0 }).format(Number(value || 0));
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 let offerings = [];
@@ -48,34 +88,40 @@ function renderIncense() {
   const stack = $("incenseVisualStack");
   if (!stack) return;
 
-  // Inline geometry prevents later theme overrides from collapsing the incense layer.
+  // Lock the censer layer to the altar canvas; this prevents old CSS overrides
+  // from shrinking the items or placing them behind the background.
+  const mobile = window.matchMedia("(max-width:930px)").matches;
   stack.style.setProperty("position", "absolute", "important");
   stack.style.setProperty("left", "46.6%", "important");
   stack.style.setProperty("top", "65.8%", "important");
-  stack.style.setProperty("width", window.matchMedia("(max-width:930px)").matches ? "18%" : "14%", "important");
-  stack.style.setProperty("height", "20%", "important");
-  stack.style.setProperty("z-index", "12", "important");
+  stack.style.setProperty("width", mobile ? "19%" : "15%", "important");
+  stack.style.setProperty("height", "21%", "important");
+  stack.style.setProperty("z-index", "30", "important");
   stack.style.setProperty("display", "block", "important");
   stack.style.setProperty("overflow", "visible", "important");
   stack.replaceChildren();
 
-  // Stack the newest offerings over the censer. Each item has a real pixel width,
-  // so percentage rules from older CSS cannot shrink the artwork to a few pixels.
+  // Render both the supplied incense artwork and a visible CSS stick/smoke fallback.
+  // The fallback is present immediately and is removed only after the artwork loads.
   incense.slice(0, 80).forEach((item, index) => {
     const column = index % 7;
     const row = Math.floor(index / 7);
     const wrapper = document.createElement("span");
-    wrapper.className = "incense-item";
-    wrapper.style.cssText = [
-      "position:absolute",
-      "display:block",
-      "width:24px",
-      "height:100%",
-      "bottom:" + (Math.min(row, 8) * 2.8) + "%",
-      "left:" + (12 + column * 12.6) + "%",
-      "transform:translateX(-50%)",
-      "overflow:visible"
-    ].join(";");
+    wrapper.className = "incense-item is-fallback";
+    wrapper.style.setProperty("position", "absolute", "important");
+    wrapper.style.setProperty("display", "block", "important");
+    wrapper.style.setProperty("width", mobile ? "18px" : "22px", "important");
+    wrapper.style.setProperty("height", "100%", "important");
+    wrapper.style.setProperty("bottom", (Math.min(row, 8) * 2.8) + "%", "important");
+    wrapper.style.setProperty("left", (12 + column * 12.6) + "%", "important");
+    wrapper.style.setProperty("transform", "translateX(-50%)", "important");
+    wrapper.style.setProperty("overflow", "visible", "important");
+
+    const smoke = document.createElement("span");
+    smoke.className = "incense-fallback-smoke";
+    const stick = document.createElement("span");
+    stick.className = "incense-fallback-stick";
+    wrapper.append(smoke, stick);
 
     const image = document.createElement("img");
     image.className = "incense-layer";
@@ -83,29 +129,22 @@ function renderIncense() {
     image.alt = "";
     image.draggable = false;
     image.decoding = "async";
-    image.style.cssText = [
-      "position:absolute",
-      "display:block",
-      "left:50%",
-      "bottom:0",
-      "width:100%",
-      "height:100%",
-      "object-fit:contain",
-      "object-position:center bottom",
-      "transform:translateX(-50%)",
-      "filter:drop-shadow(0 2px 3px rgba(15,12,9,.7))"
-    ].join(";");
+    image.style.setProperty("position", "absolute", "important");
+    image.style.setProperty("display", "block", "important");
+    image.style.setProperty("left", "50%", "important");
+    image.style.setProperty("bottom", "0", "important");
+    image.style.setProperty("width", "100%", "important");
+    image.style.setProperty("height", "100%", "important");
+    image.style.setProperty("object-fit", "contain", "important");
+    image.style.setProperty("object-position", "center bottom", "important");
+    image.style.setProperty("transform", "translateX(-50%)", "important");
 
+    image.addEventListener("load", () => {
+      if (image.naturalWidth > 0) wrapper.classList.remove("is-fallback");
+    }, { once: true });
     image.addEventListener("error", () => {
       image.style.setProperty("display", "none", "important");
       wrapper.classList.add("is-fallback");
-      const smoke = document.createElement("span");
-      smoke.className = "incense-fallback-smoke";
-      smoke.style.cssText = "position:absolute;display:block;left:50%;bottom:78%;width:22px;height:38px;transform:translateX(-50%);border-left:2px solid rgba(250,247,238,.95);border-radius:50%;filter:blur(1px);animation:incenseSmoke 3s ease-in-out infinite";
-      const stick = document.createElement("span");
-      stick.className = "incense-fallback-stick";
-      stick.style.cssText = "position:absolute;display:block;left:50%;bottom:0;width:4px;height:86%;transform:translateX(-50%);border-radius:3px;background:linear-gradient(90deg,#6c291b,#e5c08a 48%,#762d20);box-shadow:0 0 5px rgba(35,18,9,.75)";
-      wrapper.append(smoke, stick);
     }, { once: true });
 
     wrapper.append(image);
