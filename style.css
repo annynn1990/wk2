@@ -32,3 +32,93 @@
   .altar-scene{height:min(86vw,390px);background-position:center 50%}
   .host-portrait-wrap{height:240px;background-position:center 25%}
 }
+
+
+/* Immersive memorial hall layout — aligned to the approved reference */
+:root{--gold:#b88942;--ink:#332519;--line:#e8d2a8}
+html,body{min-height:100%;background:#281b11}
+body{position:relative;background:
+ linear-gradient(90deg,rgba(43,27,14,.64),rgba(48,29,13,.28) 45%,rgba(43,27,14,.60)),
+ url("./assets/altar-scene.webp") center 18%/cover fixed no-repeat,
+ #342316;color:#352719}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(24,14,8,.22),rgba(24,14,8,.48));pointer-events:none}
+.ambient{display:none}
+.site-header{height:82px;padding:0 max(24px,calc((100vw - 1680px)/2));background:rgba(42,26,13,.76);border-bottom:1px solid rgba(238,204,143,.32);backdrop-filter:blur(12px)}
+.brand,.header-note{color:#f6e5c4}
+.brand-mark{border-color:#d5b16e}.brand-mark span{background:#d5b16e}
+.brand-copy small{color:#d2b98e}
+.page-shell{max-width:1680px;padding:0 24px}
+.intro{text-align:left;padding:20px 0 18px;color:#fff0d0}
+.intro-kicker{justify-content:flex-start;color:#e0c38e}
+.intro-kicker span{background:#d0ad70}
+.intro h1{font-size:clamp(25px,2.5vw,36px);margin:6px 0;color:#fff0d0;text-shadow:0 2px 12px #1b1009}
+.intro h1 em{color:#f0c77c}
+.intro p{margin:0;color:#f0dfc1;text-shadow:0 1px 8px #1b1009}
+.hall-grid{grid-template-columns:minmax(260px,.88fr) minmax(480px,1.55fr) minmax(300px,1fr);gap:16px;align-items:stretch}
+.altar-column,.host-column{display:contents}
+.ledger-panel{grid-column:1;grid-row:1;background:rgba(255,246,226,.95)}
+.altar-card{grid-column:2;grid-row:1;background:rgba(255,246,226,.93);padding:16px 18px 14px}
+.host-panel{grid-column:3;grid-row:1;background:rgba(255,246,226,.95)}
+.envelope-panel{grid-column:1;grid-row:2;background:rgba(255,246,226,.96)}
+.story-panel{grid-column:3;grid-row:2;background:rgba(255,246,226,.96)}
+.panel{border:1px solid rgba(230,194,130,.75);border-radius:12px;box-shadow:0 16px 42px rgba(15,8,3,.25)}
+.ledger-panel,.host-panel,.story-panel{padding:20px}
+.panel-heading h2,.envelope-heading h2{color:#4a2d16}
+.eyebrow{color:#9b7136}
+.ledger-summary{background:#f4e6cb;border:1px solid #ead4ad}
+.ledger-caption,.ledger-entry{color:#61452a}
+.ledger-entry strong,.summary-cell strong{color:#8c5c20}
+.ledger-list{max-height:360px}
+.panel-footnote,.story-intro,.envelope-heading p{color:#846d50}
+.altar-topline{color:#f7e8c8;text-shadow:0 1px 4px #291609}
+.altar-scene{height:clamp(390px,37vw,520px);margin:12px -18px 0;background-image:url("./assets/altar-scene.webp");background-size:cover;background-position:center 52%;background-repeat:no-repeat;background-color:#49301b}
+.altar-scene:after{background:linear-gradient(0deg,rgba(28,15,7,.38),transparent 35%,rgba(255,228,178,.04))}
+.altar-scene>*{display:none!important}
+.altar-caption{color:#8b632c}
+.altar-caption p{font-size:13px}
+.incense-action{border-color:#e7d4b4}
+.btn-gold{background:linear-gradient(135deg,#c18a36,#8e5b1d);border-radius:24px;padding:12px 22px}
+.envelope-panel{padding:20px 22px}
+.envelope-art{background:#fff4dc;border-color:#d7b77b}
+.field input,.field textarea,.amount-input{background:#fffaf0;border-color:#e6d4b6;border-radius:7px}
+.btn-outline{background:#fff8e9;border-color:#c49a58;border-radius:24px;color:#7a4c1d}
+.host-portrait-wrap{height:clamp(220px,22vw,300px);margin:15px -20px 0;background-image:url("./assets/host-portrait.webp");background-size:cover;background-position:center 24%;background-repeat:no-repeat;background-color:#4b3020;border-radius:3px}
+.host-portrait-wrap>*{display:none!important}
+.host-portrait-wrap:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(35,20,10,.3),transparent 50%);pointer-events:none}
+.host-greeting{color:#8c642f}
+.reading-card{background:#f4e8d3;border-color:#e5cfaa;border-radius:8px}
+.control-btn{border-radius:50%;background:#fff8e9}
+.control-play{background:#a9772e;color:white}
+.story-panel{align-self:start}
+.story-count{border-radius:16px;background:#f7ecd8}
+.btn-story{border-radius:24px;background:linear-gradient(135deg,#805323,#4c321c)}
+.site-footer{color:#f2dfbd;text-shadow:0 1px 8px #211309}
+.site-footer small{color:#e8d4b0}
+@media(max-width:1120px){
+ .hall-grid{grid-template-columns:minmax(230px,.9fr) minmax(380px,1.3fr)}
+ .ledger-panel{grid-column:1;grid-row:1}
+ .altar-card{grid-column:2;grid-row:1}
+ .envelope-panel{grid-column:1;grid-row:2}
+ .host-panel{grid-column:2;grid-row:2}
+ .story-panel{grid-column:1/-1;grid-row:3}
+ .host-portrait-wrap{height:220px}
+}
+@media(max-width:720px){
+ body{background-attachment:scroll;background-position:center top}
+ .site-header{height:68px;padding:0 15px}
+ .page-shell{padding:0 12px}
+ .intro{padding:18px 0 16px}
+ .intro h1{font-size:26px}
+ .intro p{font-size:11px}
+ .hall-grid{display:flex;flex-direction:column}
+ .ledger-panel,.altar-card,.host-panel,.envelope-panel,.story-panel{width:100%}
+ .altar-card{order:0}
+ .ledger-panel{order:1}
+ .envelope-panel{order:2}
+ .host-panel{order:3}
+ .story-panel{order:4}
+ .altar-scene{height:310px}
+ .host-portrait-wrap{height:250px;margin-left:-20px;margin-right:-20px}
+ .ledger-list{max-height:280px}
+ .site-footer{padding:28px 0 20px}
+}
