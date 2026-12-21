@@ -1201,3 +1201,117 @@ body{
     max-height:360px!important;
   }
 }
+
+
+/* ── Correct incense placement on the censer and enlarged host portrait ── */
+.memorial-artboard{position:absolute}
+.incense-visual-stack{
+  left:42.4%!important;
+  top:64.5%!important;
+  width:15.2%!important;
+  height:20%!important;
+  z-index:5!important;
+  overflow:visible!important;
+}
+.incense-layer{
+  width:30%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  filter:drop-shadow(0 2px 3px rgba(20,15,10,.55))!important;
+}
+.right-dock{justify-content:center!important;align-items:flex-end!important}
+.host-stage{
+  height:100%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:flex-end!important;
+  align-items:center!important;
+  gap:12px!important;
+  overflow:visible!important;
+}
+.host-figure-wrap{
+  flex:0 0 auto!important;
+  width:min(100%,360px)!important;
+  height:clamp(300px,48vh,510px)!important;
+  max-height:unset!important;
+  aspect-ratio:auto!important;
+  margin:0!important;
+  align-self:center!important;
+  overflow:hidden!important;
+  display:block!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 90%,transparent 100%)!important;
+  mask-image:linear-gradient(180deg,#000 0%,#000 90%,transparent 100%)!important;
+}
+.host-figure{
+  position:absolute!important;
+  left:50%!important;
+  top:0!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center top!important;
+  transform:translateX(-50%)!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+.host-figure-wrap figcaption{display:none!important}
+.host-actions{
+  position:relative;
+  z-index:8;
+  display:flex;
+  width:min(100%,360px);
+  gap:12px;
+  justify-content:center;
+  padding:0 4px 12px;
+}
+.host-action{
+  flex:1;
+  min-height:44px;
+  border:1px solid rgba(212,201,183,.7);
+  border-radius:7px;
+  background:linear-gradient(145deg,#716457,#51473e);
+  color:#f6f0e7;
+  font:600 14px var(--serif);
+  letter-spacing:.12em;
+  box-shadow:0 5px 14px rgba(20,17,14,.24);
+  cursor:pointer;
+}
+.host-action:hover{background:linear-gradient(145deg,#817365,#62564a)}
+.host-action:disabled{opacity:.55;cursor:wait}
+.host-live-data{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  padding:0!important;
+  margin:-1px!important;
+  overflow:hidden!important;
+  clip:rect(0,0,0,0)!important;
+  white-space:nowrap!important;
+  border:0!important;
+}
+@media(max-width:930px){
+  .incense-visual-stack{
+    left:42.4%!important;top:64.5%!important;
+    width:19%!important;height:21%!important;
+  }
+  .right-dock{height:auto!important;display:block!important}
+  .host-stage{
+    height:auto!important;min-height:0!important;
+    display:flex!important;flex-direction:column!important;
+    align-items:center!important;justify-content:center!important;
+    gap:8px!important;
+  }
+  .host-figure-wrap{
+    width:min(78vw,340px)!important;
+    height:clamp(300px,55vw,440px)!important;
+    min-height:0!important;max-height:none!important;
+  }
+  .host-actions{width:min(78vw,340px);padding-bottom:8px}
+}
+@media(max-width:640px){
+  .incense-visual-stack{width:22%!important;height:21%!important}
+  .host-figure-wrap{width:min(82vw,300px)!important;height:clamp(280px,88vw,380px)!important}
+  .host-actions{width:min(82vw,300px)}
+}
