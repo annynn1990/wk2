@@ -1990,3 +1990,36 @@ body{
   transform:none!important;
   margin:0!important;
 }
+
+ 
+/* STORY SECTION ACCENT — distinct but restrained memorial palette */
+.host-live-data .host-story-heading{
+  display:flex!important;
+  align-items:center!important;
+  padding:6px 9px!important;
+  margin-top:9px!important;
+  border-left:3px solid #7e8b70!important;
+  border-radius:4px!important;
+  background:rgba(126,139,112,.15)!important;
+  color:#53634e!important;
+}
+.host-live-data .host-story-heading strong{
+  color:#53634e!important;
+  font-weight:700!important;
+}
+.host-live-data .host-story-heading span{
+  color:#7a876e!important;
+}
+.host-live-data #currentStoryName{
+  color:#59694f!important;
+}
+.host-live-data #currentStoryText{
+  padding:5px 7px!important;
+  border-left:2px solid rgba(126,139,112,.42)!important;
+  border-radius:0 4px 4px 0!important;
+  background:rgba(126,139,112,.09)!important;
+  color:#596052!important;
+}
+.host-live-data .story-progress span{
+  background:#839477!important;
+}
