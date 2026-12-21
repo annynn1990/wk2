@@ -49,25 +49,28 @@ function renderIncense() {
   if (!stack) return;
   stack.replaceChildren();
 
-  // Render a bounded visual stack for performance while keeping the full 8-hour count.
-  const visibleItems = incense.slice(0, 120);
-  visibleItems.forEach((item, index) => {
-    const column = index % 9;
-    const tier = Math.floor(index / 9);
-    const spread = (column - 4) * 7.2;
-    const rowLift = Math.min(tier, 8) * 7.5;
-    const tilt = ((index * 17) % 13) - 6;
+  // Every contribution becomes a visible incense offering; keep the DOM bounded.
+  incense.slice(0, 80).forEach((item, index) => {
+    const column = index % 7;
+    const row = Math.floor(index / 7);
+    const wrapper = document.createElement("span");
+    wrapper.className = "incense-item";
+    wrapper.style.left = (50 + (column - 3) * 10) + "%";
+    wrapper.style.bottom = (Math.min(row, 10) * 5.5) + "%";
+    wrapper.style.zIndex = String(index + 1);
+
     const image = document.createElement("img");
     image.className = "incense-layer";
     image.src = INCENSE_IMAGE_URL;
     image.alt = "";
     image.draggable = false;
-    image.loading = "eager";
-    image.style.left = (50 + spread) + "%";
-    image.style.bottom = rowLift + "%";
-    image.style.transform = `translateX(-50%) rotate(${tilt}deg)`;
-    image.style.zIndex = String(index + 1);
-    stack.append(image);
+    image.decoding = "async";
+    image.addEventListener("error", () => {
+      wrapper.classList.add("is-fallback");
+      image.hidden = true;
+    }, { once: true });
+    wrapper.append(image);
+    stack.append(wrapper);
   });
 }
 
@@ -294,25 +297,20 @@ async function loadAll() {
 $("incenseButton").addEventListener("click", async () => {
   const button = $("incenseButton");
   button.disabled = true;
-  const originalMarkup = button.innerHTML;
-  button.querySelector(".action-copy b").textContent = "敬香登記中…";
+  const label = button.querySelector(".action-copy b");
+  const oldLabel = label?.textContent || "立即捻香";
+  if (label) label.textContent = "敬香登記中…";
   try {
-    const { data, error } = await supabase
-      .from("memorial_incense")
-      .insert({})
-      .select("id,created_at")
-      .single();
+    // Do not request a returned row: INSERT may be allowed even when SELECT is not.
+    const { error } = await supabase.from("memorial_incense").insert({});
     if (error) throw error;
 
-    // Immediately add the successful submission to this screen.
-    // Realtime may deliver the same row moments later; the listener deduplicates by id.
-    if (data) {
-      if (!incense.some(item => item.id === data.id)) {
-        incense = [data, ...incense];
-      }
-    } else {
-      incense = [{ id: "local-" + Date.now(), created_at: new Date().toISOString() }, ...incense];
-    }
+    // Optimistically display the successfully recorded incense immediately.
+    incense.unshift({
+      id: "local-" + (crypto.randomUUID?.() || Date.now()),
+      created_at: new Date().toISOString(),
+      localPending: true
+    });
     renderIncense();
     toast("已為故人敬上一炷清香。");
   } catch (error) {
@@ -320,7 +318,7 @@ $("incenseButton").addEventListener("click", async () => {
     toast("捻香未能登記，請稍後再試。", true);
   } finally {
     button.disabled = false;
-    button.innerHTML = originalMarkup;
+    if (label) label.textContent = oldLabel;
   }
 });
 
@@ -400,10 +398,16 @@ supabase.channel("memorial-live")
     if (payload.new?.setting_value) setCentralPhoto(payload.new.setting_value);
   })
   .on("postgres_changes", { event: "INSERT", schema: "public", table: "memorial_incense" }, payload => {
-    if (!incense.some(item => item.id === payload.new.id)) {
-      incense = [payload.new, ...incense].slice(0, 5000);
-      renderIncense();
+    const localIndex = incense.findIndex(item =>
+      item.localPending &&
+      Math.abs(Date.parse(item.created_at) - Date.parse(payload.new.created_at)) < 15000
+    );
+    if (localIndex >= 0) {
+      incense[localIndex] = payload.new;
+    } else if (!incense.some(item => item.id === payload.new.id)) {
+      incense.unshift(payload.new);
     }
+    renderIncense();
   })
   .subscribe();
 
