@@ -82,27 +82,40 @@
     </section>
 
     <aside class="right-dock">
-      <section class="host-stage" aria-label="追思司儀">
+      <section class="host-stage" aria-label="追思司儀與生前故事">
         <figure class="host-figure-wrap">
           <img class="host-figure" src="https://i.meee.com.tw/G66GV4t.webp" alt="追思司儀半身像">
           <figcaption>追思司儀</figcaption>
         </figure>
 
+        <section class="host-live-data" aria-label="司儀朗誦資訊">
+          <div class="host-info-heading">
+            <span class="eyebrow">THE CEREMONY HOST</span>
+            <strong>追思司儀</strong>
+            <span class="host-live"><i></i> 誦讀席</span>
+          </div>
+          <p id="hostMessage" class="host-message">讓我們靜心聆聽，珍藏每一段曾經的美好。</p>
+          <div class="host-voice-status">
+            <span id="voiceStatus">語音待命</span>
+            <span id="storyCount">0 則</span>
+          </div>
+          <div class="host-story-heading">
+            <strong>生前故事</strong>
+            <span id="storyPosition">尚未開始</span>
+          </div>
+          <h3 id="currentStoryName">等待第一則故事</h3>
+          <p id="currentStoryText">每一段人生，都值得被好好記得。投稿的回憶將在此呈現，並由主持人依序誦讀。</p>
+          <div class="story-progress"><span id="readingProgress"></span></div>
+          <div class="host-story-nav">
+            <button id="prevStory" type="button" aria-label="上一則故事">‹</button>
+            <span>追憶故事</span>
+            <button id="nextStory" type="button" aria-label="下一則故事">›</button>
+          </div>
+        </section>
+
         <div class="host-actions" aria-label="司儀功能">
           <button class="host-action" id="openStoryDialog" type="button">✎ 投稿</button>
-          <button class="host-action" id="readToggle" type="button" aria-label="開始朗誦" title="開始朗誦">▶ 朗誦</button>
-        </div>
-
-        <div class="host-live-data" aria-live="polite">
-          <span id="hostMessage">讓我們靜心聆聽，珍藏每一段曾經的美好。</span>
-          <span id="voiceStatus">語音待命</span>
-          <span id="storyCount">0 則</span>
-          <span id="storyPosition">尚未開始</span>
-          <span id="currentStoryName">等待第一則故事</span>
-          <p id="currentStoryText">投稿的生前故事將在此輪播，主持人會依序誦讀。</p>
-          <div id="readingProgress"></div>
-          <button id="prevStory" type="button" aria-label="上一則故事">上一則</button>
-          <button id="nextStory" type="button" aria-label="下一則故事">下一則</button>
+          <button class="host-action" id="readToggle" type="button" aria-label="開始唱念" title="開始唱念">▶ 開始唱念</button>
         </div>
       </section>
     </aside>ide>
