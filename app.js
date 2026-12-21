@@ -72,12 +72,12 @@ function renderIncense() {
   const stackWidth = stack.getBoundingClientRect().width || (mobile ? 150 : 190);
   // The whole bundle stays within the burner mouth. As the count grows,
   // increase the spread slowly and shrink each stick below its spacing.
-  const spreadRatio = count === 1 ? 0 : Math.min(0.42, 0.16 + (count - 2) * 0.008);
+  const spreadRatio = count === 1 ? 0 : Math.min(0.68, 0.16 + (count - 2) * 0.01);
   const spreadPx = stackWidth * spreadRatio;
   const stepPx = count > 1 ? spreadPx / (count - 1) : 0;
   const itemWidth = count === 1
     ? Math.min(15, stackWidth * 0.1)
-    : Math.min(mobile ? 12 : 15, stepPx * 0.72);
+    : Math.max(1, Math.min(mobile ? 12 : 15, stepPx * 0.7));
 
   visibleIncense.forEach((item, index) => {
     const wrapper = document.createElement("span");
