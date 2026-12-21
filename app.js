@@ -28,10 +28,10 @@ function toast(message, error = false) {
 
 function renderOfferings() {
   const total = offerings.reduce((sum, item) => sum + Number(item.amount), 0);
-  $("totalAmount").textContent = "新臺幣 " + money(total) + " 元";
+  $("totalAmount").textContent = "黃名幣 " + money(total) + " 元";
   $("offeringCount").innerHTML = offerings.length + ' <small>筆</small>';
   $("offeringList").innerHTML = offerings.length
-    ? offerings.map(item => `<div class="ledger-entry"><span>${escapeHTML(item.donor_name)}</span><strong>新臺幣 ${money(item.amount)} 元</strong></div>`).join("")
+    ? offerings.map(item => `<div class="ledger-entry"><span>${escapeHTML(item.donor_name)}</span><strong>黃名幣 ${money(item.amount)} 元</strong></div>`).join("")
     : '<div class="empty-state compact"><span class="empty-symbol">簿</span><p>尚無奠儀登記</p><small>每一份心意，都會被妥善記下。</small></div>';
 }
 
