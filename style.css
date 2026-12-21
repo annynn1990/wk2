@@ -430,7 +430,7 @@ body{
       rgba(22,20,18,.48) 0%,
       rgba(22,20,18,.12) 30%,
       rgba(22,20,18,.16) 100%),
-    url("https://i.meee.com.tw/rrleGiS.png") center center / cover fixed no-repeat,
+    url("https://i.meee.com.tw/Cka666e.png") center center / cover fixed no-repeat,
     url("./assets/altar-scene.webp") center center / cover fixed no-repeat,
     #292622;
 }
@@ -444,7 +444,7 @@ body{
   body{
     background:
       linear-gradient(180deg,rgba(31,28,25,.28),rgba(31,28,25,.48)),
-      url("https://i.meee.com.tw/rrleGiS.png") center center / cover scroll no-repeat,
+      url("https://i.meee.com.tw/Cka666e.png") center center / cover scroll no-repeat,
       url("./assets/altar-scene.webp") center center / cover scroll no-repeat,
       #292622;
     background-attachment:scroll;
@@ -696,7 +696,7 @@ body{
 .memorial-backdrop-fill{
   position:absolute;
   inset:-26px;
-  background:url("https://i.meee.com.tw/rrleGiS.png") center center/cover no-repeat;
+  background:url("https://i.meee.com.tw/Cka666e.png") center center/cover no-repeat;
   filter:blur(22px) brightness(.62) saturate(.72);
   transform:scale(1.05);
 }
@@ -1613,4 +1613,239 @@ body{
     order:3!important;
     padding:0 0 8px!important;
   }
+}
+
+
+/* DEC 2026 FINAL LAYOUT: new background, visible incense, and host controls */
+/* Keep the memorial portrait frame coordinates untouched. Only the scene image changes. */
+.memorial-background{background:#25221f!important}
+.memorial-backdrop-fill{
+  background-image:url("https://i.meee.com.tw/Cka666e.png")!important;
+  background-position:center center!important;
+  background-size:cover!important;
+}
+.altar-background-image{
+  content:url("https://i.meee.com.tw/Cka666e.png");
+  object-fit:fill!important;
+}
+
+/* Incense: enlarge the censer overlay and guarantee a visible image/fallback. */
+.incense-visual-stack{
+  position:absolute!important;
+  left:46.6%!important;
+  top:65.8%!important;
+  width:14%!important;
+  height:20%!important;
+  z-index:12!important;
+  display:block!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+}
+.incense-item{
+  position:absolute!important;
+  display:block!important;
+  width:16%!important;
+  height:100%!important;
+  bottom:0!important;
+  transform:translateX(-50%)!important;
+  overflow:visible!important;
+}
+.incense-layer{
+  position:absolute!important;
+  display:block!important;
+  left:50%!important;
+  bottom:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:drop-shadow(0 2px 3px rgba(15,12,9,.7))!important;
+}
+.incense-layer[hidden]{display:none!important}
+.incense-item.is-fallback .incense-fallback-stick{
+  position:absolute!important;
+  display:block!important;
+  left:50%!important;
+  bottom:0!important;
+  width:4px!important;
+  height:86%!important;
+  transform:translateX(-50%)!important;
+  border-radius:3px!important;
+  background:linear-gradient(90deg,#6c291b,#e5c08a 48%,#762d20)!important;
+  box-shadow:0 0 5px rgba(35,18,9,.75)!important;
+}
+.incense-item.is-fallback .incense-fallback-smoke{
+  position:absolute!important;
+  display:block!important;
+  left:50%!important;
+  bottom:78%!important;
+  width:22px!important;
+  height:38px!important;
+  transform:translateX(-50%)!important;
+  border-left:2px solid rgba(250,247,238,.95)!important;
+  border-radius:50%!important;
+  filter:blur(1px)!important;
+  animation:incenseSmoke 3s ease-in-out infinite!important;
+}
+
+/* Host: move the upper-body cutout left and anchor its lower edge to the viewport.
+   The image is twice the clipping-window height, so the lower body is cropped away. */
+@media (min-width:931px){
+  .right-dock{
+    position:relative!important;
+    height:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  .host-stage{
+    position:relative!important;
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    min-height:0!important;
+    overflow:visible!important;
+  }
+  .host-figure-wrap{
+    position:absolute!important;
+    z-index:2!important;
+    right:-31%!important;
+    bottom:-42px!important;
+    width:185%!important;
+    height:72vh!important;
+    max-height:none!important;
+    min-height:0!important;
+    aspect-ratio:auto!important;
+    margin:0!important;
+    overflow:hidden!important;
+    display:block!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    pointer-events:none!important;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%)!important;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 96%,transparent 100%)!important;
+  }
+  .host-figure{
+    position:absolute!important;
+    left:50%!important;
+    top:0!important;
+    width:auto!important;
+    height:200%!important;
+    max-width:none!important;
+    max-height:none!important;
+    object-fit:contain!important;
+    object-position:center top!important;
+    transform:translateX(-50%)!important;
+    filter:drop-shadow(0 5px 14px rgba(22,19,16,.28))!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+
+  /* Story text remains to the left of the host, not across the face/torso. */
+  .host-live-data{
+    position:absolute!important;
+    left:0!important;
+    bottom:68px!important;
+    width:43%!important;
+    z-index:4!important;
+  }
+
+  /* Two compact controls sit on the lower torso. Hover/focus expands the label. */
+  .host-actions{
+    position:absolute!important;
+    left:57%!important;
+    bottom:27%!important;
+    width:auto!important;
+    z-index:7!important;
+    display:flex!important;
+    align-items:center!important;
+    gap:7px!important;
+    padding:0!important;
+  }
+  .host-action{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:flex-start!important;
+    flex:0 0 38px!important;
+    width:38px!important;
+    height:38px!important;
+    min-height:38px!important;
+    padding:0 10px!important;
+    overflow:hidden!important;
+    white-space:nowrap!important;
+    border:1px solid rgba(244,237,224,.75)!important;
+    border-radius:22px!important;
+    background:rgba(67,59,50,.78)!important;
+    color:#fff8ec!important;
+    box-shadow:0 3px 12px rgba(20,16,12,.28)!important;
+    backdrop-filter:blur(4px)!important;
+    transition:width .2s ease,flex-basis .2s ease,background .2s ease!important;
+    letter-spacing:0!important;
+  }
+  .host-action:hover,.host-action:focus-visible{
+    flex-basis:98px!important;
+    width:98px!important;
+    background:rgba(58,51,44,.94)!important;
+  }
+  .host-action-icon{
+    flex:0 0 18px!important;
+    width:18px!important;
+    text-align:center!important;
+    font-size:17px!important;
+    line-height:1!important;
+  }
+  .host-action-label{
+    display:inline-block!important;
+    opacity:0!important;
+    width:0!important;
+    margin-left:0!important;
+    font:600 12px var(--serif)!important;
+    transition:opacity .15s ease,margin-left .2s ease!important;
+  }
+  .host-action:hover .host-action-label,
+  .host-action:focus-visible .host-action-label{
+    opacity:1!important;
+    width:auto!important;
+    margin-left:7px!important;
+  }
+}
+
+@media (max-width:930px){
+  .incense-visual-stack{
+    left:46.6%!important;
+    top:65.8%!important;
+    width:18%!important;
+    height:20%!important;
+  }
+  .host-figure-wrap{
+    right:auto!important;
+    bottom:auto!important;
+    width:min(88vw,380px)!important;
+    height:clamp(270px,64vw,390px)!important;
+    margin:0 auto!important;
+    overflow:hidden!important;
+  }
+  .host-figure{
+    height:200%!important;
+    width:auto!important;
+    max-width:none!important;
+    top:0!important;
+    left:50%!important;
+    transform:translateX(-50%)!important;
+    object-fit:contain!important;
+    object-position:center top!important;
+  }
+  .host-actions{
+    position:relative!important;
+    left:auto!important;
+    bottom:auto!important;
+    width:min(88vw,380px)!important;
+    justify-content:center!important;
+    margin:0 auto!important;
+  }
+  .host-action{flex:1 1 0!important;width:auto!important;min-height:40px!important}
+  .host-action-label{opacity:1!important;width:auto!important;margin-left:7px!important}
 }
