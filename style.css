@@ -1080,3 +1080,20 @@ body{
   .story-reading>p{max-height:110px}
   .incense-visual-stack{width:23%;height:22%}
 }
+
+
+/* Fine alignment against the actual blank portrait opening in rrleGiS.png */
+.central-photo-frame{
+  left:39.95%!important;
+  top:37.55%!important;
+  width:6.45%!important;
+  height:10.15%!important;
+}
+@media(max-width:930px){
+  .central-photo-frame{
+    left:39.95%!important;
+    top:37.55%!important;
+    width:6.45%!important;
+    height:10.15%!important;
+  }
+}
