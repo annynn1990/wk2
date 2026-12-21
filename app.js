@@ -3,46 +3,6 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 const config = window.MEMORIAL_CONFIG || {};
 const supabase = createClient(config.supabaseUrl, config.supabaseKey);
 const $ = (id) => document.getElementById(id);
-const memorialBackgroundImage = document.querySelector(".altar-background-image");
-if (memorialBackgroundImage) {
-  const onBackgroundReady = () => fitMemorialArtboard();
-  if (memorialBackgroundImage.complete && memorialBackgroundImage.naturalWidth > 0) {
-    onBackgroundReady();
-  } else {
-    memorialBackgroundImage.addEventListener("load", onBackgroundReady);
-  }
-  window.addEventListener("resize", onBackgroundReady, { passive: true });
-}
-
-
-/* Preserve the full source image ratio. Overlay positions remain percentage-based,
-   so the existing central portrait coordinates are not changed. */
-function fitMemorialArtboard() {
-  const artboard = document.querySelector(".memorial-artboard");
-  const image = document.querySelector(".altar-background-image");
-  if (!artboard || !image || !image.naturalWidth || !image.naturalHeight) return;
-
-  const ratio = image.naturalWidth / image.naturalHeight;
-  const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
-  const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-  const scale = Math.min(viewportWidth / image.naturalWidth, viewportHeight / image.naturalHeight);
-  const width = Math.round(image.naturalWidth * scale);
-  const height = Math.round(image.naturalHeight * scale);
-
-  artboard.style.setProperty("position", "absolute", "important");
-  artboard.style.setProperty("width", width + "px", "important");
-  artboard.style.setProperty("height", height + "px", "important");
-  artboard.style.setProperty("aspect-ratio", image.naturalWidth + " / " + image.naturalHeight, "important");
-  artboard.style.setProperty("left", "50%", "important");
-  artboard.style.setProperty("top", "50%", "important");
-  artboard.style.setProperty("transform", "translate(-50%,-50%)", "important");
-
-  image.style.setProperty("width", "100%", "important");
-  image.style.setProperty("height", "100%", "important");
-  image.style.setProperty("object-fit", "contain", "important");
-  image.style.setProperty("object-position", "center center", "important");
-}
-
 const money = (value) => new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 0 }).format(Number(value || 0));
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 let offerings = [];
