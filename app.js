@@ -28,10 +28,10 @@ function toast(message, error = false) {
 
 function renderOfferings() {
   const total = offerings.reduce((sum, item) => sum + Number(item.amount), 0);
-  $("totalAmount").textContent = "NT$ " + money(total);
+  $("totalAmount").textContent = "新臺幣 " + money(total) + " 元";
   $("offeringCount").innerHTML = offerings.length + ' <small>筆</small>';
   $("offeringList").innerHTML = offerings.length
-    ? offerings.map(item => `<div class="ledger-entry"><span>${escapeHTML(item.donor_name)}</span><strong>NT$ ${money(item.amount)}</strong></div>`).join("")
+    ? offerings.map(item => `<div class="ledger-entry"><span>${escapeHTML(item.donor_name)}</span><strong>新臺幣 ${money(item.amount)} 元</strong></div>`).join("")
     : '<div class="empty-state compact"><span class="empty-symbol">簿</span><p>尚無奠儀登記</p><small>每一份心意，都會被妥善記下。</small></div>';
 }
 
@@ -329,25 +329,60 @@ $("photoUploadButton").addEventListener("click", async () => {
 $("photoDialog").addEventListener("close", resetPhotoDialog);
 
 async function loadAll() {
+  const readSafely = async (query, label) => {
+    try {
+      const { data, error } = await query;
+      if (error) throw error;
+      return { data: data || [], error: null, label };
+    } catch (error) {
+      console.error(label + "讀取失敗：", error);
+      return { data: null, error, label };
+    }
+  };
+
   const [o, s, i] = await Promise.all([
-    supabase.from("memorial_offerings").select("*").order("created_at", { ascending: false }).limit(500),
-    supabase.from("memorial_stories").select("*").order("created_at", { ascending: true }).limit(500),
-    supabase.from("memorial_incense").select("id,created_at").gte("created_at", new Date(Date.now() - INCENSE_LIFETIME_MS).toISOString()).order("created_at", { ascending: false }).limit(5000)
+    readSafely(
+      supabase.from("memorial_offerings").select("*").order("created_at", { ascending: false }).limit(500),
+      "奠儀紀錄"
+    ),
+    readSafely(
+      supabase.from("memorial_stories").select("*").order("created_at", { ascending: true }).limit(500),
+      "生前故事"
+    ),
+    readSafely(
+      supabase.from("memorial_incense").select("id,created_at")
+        .gte("created_at", new Date(Date.now() - INCENSE_LIFETIME_MS).toISOString())
+        .order("created_at", { ascending: false }).limit(5000),
+      "捻香紀錄"
+    )
   ]);
-  if (o.error) throw o.error;
-  if (s.error) throw s.error;
-  if (i.error) {
-    console.warn("Incense history could not be loaded; live visual offerings remain available:", i.error);
-    incense = [];
-  } else {
-    incense = i.data || [];
-  }
-  offerings = o.data || [];
-  stories = s.data || [];
+
+  // A failed request must not clear the data already on screen.
+  if (!o.error) offerings = o.data;
+  if (!s.error) stories = s.data;
+  if (!i.error) incense = i.data;
+
   renderOfferings();
   renderStory();
   renderIncense();
-  await loadCentralPhoto();
+
+  try {
+    await loadCentralPhoto();
+  } catch (error) {
+    console.error("追思照片讀取失敗：", error);
+  }
+
+  const failures = [o, s, i].filter(result => result.error);
+  if (failures.length) {
+    toast(failures.map(result => result.label).join("、") + "暫時無法載入，其他紀錄仍會照常顯示。", true);
+    if (loadAll.retryCount === undefined) loadAll.retryCount = 0;
+    if (loadAll.retryCount < 3) {
+      loadAll.retryCount += 1;
+      setTimeout(() => loadAll(), 2500 * loadAll.retryCount);
+    }
+  } else {
+    loadAll.retryCount = 0;
+  }
 }
 
 $("incenseButton").addEventListener("click", async () => {
