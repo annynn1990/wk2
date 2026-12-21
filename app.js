@@ -12,6 +12,9 @@ let currentStory = 0;
 let speaking = false;
 let storyTimer = null;
 let toastTimer = null;
+let photoUploadToken = null;
+let selectedPhotoFile = null;
+let photoPreviewUrl = null;
 
 function toast(message, error = false) {
   const el = $("toast");
@@ -92,6 +95,151 @@ function speakCurrentStory() {
   window.speechSynthesis.speak(utterance);
 }
 
+
+function setCentralPhoto(url) {
+  const image = $("centralMemorialPhoto");
+  const placeholder = $("centralPhotoPlaceholder");
+  if (url) {
+    image.src = url;
+    image.hidden = false;
+    placeholder.hidden = true;
+  } else {
+    image.removeAttribute("src");
+    image.hidden = true;
+    placeholder.hidden = false;
+  }
+}
+
+async function loadCentralPhoto() {
+  const { data, error } = await supabase
+    .from("memorial_settings")
+    .select("setting_value")
+    .eq("setting_key", "central_photo_url")
+    .maybeSingle();
+  if (error) throw error;
+  setCentralPhoto(data?.setting_value || null);
+}
+
+function clearPhotoPreview(keepFileInput = false) {
+  if (photoPreviewUrl) URL.revokeObjectURL(photoPreviewUrl);
+  photoPreviewUrl = null;
+  selectedPhotoFile = null;
+  const preview = $("photoPreview");
+  preview.removeAttribute("src");
+  preview.hidden = true;
+  $("photoPreviewPlaceholder").hidden = false;
+  $("photoUploadButton").disabled = true;
+  if (!keepFileInput) $("photoFileInput").value = "";
+}
+
+function resetPhotoDialog() {
+  photoUploadToken = null;
+  clearPhotoPreview();
+  $("photoPassword").value = "";
+  $("photoDialogStatus").textContent = "";
+  $("photoAuthForm").hidden = false;
+  $("photoUploadStage").hidden = true;
+  $("photoUnlockButton").disabled = false;
+  $("photoUnlockButton").textContent = "驗證並繼續";
+  $("photoUploadButton").disabled = true;
+  $("photoChooseButton").disabled = false;
+}
+
+$("openPhotoDialog").addEventListener("click", () => {
+  resetPhotoDialog();
+  $("photoDialog").showModal();
+});
+
+$("photoAuthForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = $("photoPassword").value;
+  if (!password) return;
+  const button = $("photoUnlockButton");
+  button.disabled = true;
+  button.textContent = "驗證中…";
+  $("photoDialogStatus").textContent = "";
+  try {
+    const { data, error } = await supabase.functions.invoke("memorial-photo-manager", {
+      body: { action: "unlock", password }
+    });
+    if (error) throw error;
+    if (!data?.ok || !data?.token) throw new Error(data?.error || "密碼驗證失敗。");
+    photoUploadToken = data.token;
+    $("photoPassword").value = "";
+    $("photoAuthForm").hidden = true;
+    $("photoUploadStage").hidden = false;
+    $("photoDialogStatus").textContent = "驗證成功，請選擇要更換的照片。";
+  } catch (error) {
+    console.error("Photo unlock failed:", error);
+    $("photoDialogStatus").textContent = error?.message || "驗證失敗，請稍後再試。";
+    button.disabled = false;
+    button.textContent = "重新驗證";
+  }
+});
+
+$("photoChooseButton").addEventListener("click", () => $("photoFileInput").click());
+
+$("photoFileInput").addEventListener("change", () => {
+  const file = $("photoFileInput").files?.[0];
+  clearPhotoPreview(true);
+  if (!file) return;
+  const allowed = ["image/jpeg", "image/png", "image/webp"];
+  if (!allowed.includes(file.type)) {
+    $("photoDialogStatus").textContent = "僅支援 JPG、PNG 或 WebP 圖片。";
+    $("photoFileInput").value = "";
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    $("photoDialogStatus").textContent = "照片不可超過 8 MB。";
+    $("photoFileInput").value = "";
+    return;
+  }
+  selectedPhotoFile = file;
+  photoPreviewUrl = URL.createObjectURL(file);
+  $("photoPreview").src = photoPreviewUrl;
+  $("photoPreview").hidden = false;
+  $("photoPreviewPlaceholder").hidden = true;
+  $("photoDialogStatus").textContent = "已選擇：" + file.name;
+  $("photoUploadButton").disabled = false;
+});
+
+$("photoUploadButton").addEventListener("click", async () => {
+  if (!photoUploadToken || !selectedPhotoFile) return;
+  const button = $("photoUploadButton");
+  const choose = $("photoChooseButton");
+  button.disabled = true;
+  choose.disabled = true;
+  button.textContent = "上傳中…";
+  $("photoDialogStatus").textContent = "正在上傳並同步照片，請稍候。";
+  try {
+    const formData = new FormData();
+    formData.append("action", "upload");
+    formData.append("token", photoUploadToken);
+    formData.append("photo", selectedPhotoFile);
+    const response = await fetch(config.supabaseUrl + "/functions/v1/memorial-photo-manager", {
+      method: "POST",
+      headers: { apikey: config.supabaseKey },
+      body: formData
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok || !data.ok || !data.url) {
+      throw new Error(data.error || "照片上傳失敗，請稍後再試。");
+    }
+    setCentralPhoto(data.url);
+    toast("逝者照片已更新，所有訪客都會看到新照片。");
+    $("photoDialog").close();
+  } catch (error) {
+    console.error("Photo upload failed:", error);
+    $("photoDialogStatus").textContent = error?.message || "照片上傳失敗，請稍後再試。";
+    button.disabled = false;
+    choose.disabled = false;
+  } finally {
+    button.textContent = "上傳並更新靈堂照片";
+  }
+});
+
+$("photoDialog").addEventListener("close", resetPhotoDialog);
+
 async function loadAll() {
   const [o, s, i] = await Promise.all([
     supabase.from("memorial_offerings").select("*").order("created_at", { ascending: false }).limit(500),
@@ -107,6 +255,7 @@ async function loadAll() {
   renderOfferings();
   renderStory();
   renderIncense();
+  await loadCentralPhoto();
 }
 
 $("incenseButton").addEventListener("click", async () => {
@@ -189,6 +338,9 @@ supabase.channel("memorial-live")
     stories = [...stories, payload.new].slice(-500);
     renderStory();
     toast("收到一則新的生前故事。");
+  })
+  .on("postgres_changes", { event: "*", schema: "public", table: "memorial_settings", filter: "setting_key=eq.central_photo_url" }, payload => {
+    if (payload.new?.setting_value) setCentralPhoto(payload.new.setting_value);
   })
   .on("postgres_changes", { event: "INSERT", schema: "public", table: "memorial_incense" }, payload => {
     incense = [payload.new, ...incense].slice(0, 5000);

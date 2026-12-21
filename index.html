@@ -55,6 +55,16 @@
     </aside>
 
     <section class="center-air" aria-label="靈堂祭壇">
+      <div class="central-photo-frame">
+        <button id="openPhotoDialog" class="central-photo-button" type="button" aria-label="更換逝者照片">
+          <img id="centralMemorialPhoto" alt="逝者追思照片" hidden>
+          <span id="centralPhotoPlaceholder" class="central-photo-placeholder">
+            <strong>追思照片</strong>
+            <small>點擊此處更換</small>
+          </span>
+          <span class="central-photo-edit">✎ 更換照片</span>
+        </button>
+      </div>
       <div class="center-caption">
         <span class="caption-line"></span>
         <p>一炷清香寄心意，一念追思念故人。</p>
@@ -126,6 +136,33 @@
       <p class="form-note">投稿內容將公開展示並由主持人語音誦讀。</p>
       <button class="dialog-submit" id="storySubmit" type="submit">送出故事</button>
     </form>
+  </dialog>
+
+
+  <dialog id="photoDialog" class="memorial-dialog photo-dialog">
+    <div class="dialog-heading">
+      <div><span class="eyebrow">MEMORIAL PORTRAIT</span><h2>更換逝者照片</h2></div>
+      <button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button>
+    </div>
+    <p class="dialog-intro">照片會同步更新給所有前來追思的訪客。</p>
+    <form id="photoAuthForm" class="dialog-form">
+      <label class="field">
+        <span>管理密碼</span>
+        <input id="photoPassword" type="password" inputmode="numeric" maxlength="32" autocomplete="current-password" placeholder="請輸入管理密碼" required>
+      </label>
+      <p id="photoDialogStatus" class="photo-dialog-status" role="status" aria-live="polite"></p>
+      <button class="dialog-submit" id="photoUnlockButton" type="submit">驗證並繼續</button>
+    </form>
+    <section id="photoUploadStage" class="photo-upload-stage" hidden>
+      <div class="photo-upload-preview">
+        <img id="photoPreview" alt="準備上傳的照片預覽" hidden>
+        <span id="photoPreviewPlaceholder">尚未選擇照片</span>
+      </div>
+      <input id="photoFileInput" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
+      <button id="photoChooseButton" class="photo-choose-button" type="button">選擇照片</button>
+      <p class="form-note">支援 JPG、PNG、WebP，單張最大 8 MB；上傳後會取代目前中央照片。</p>
+      <button class="dialog-submit" id="photoUploadButton" type="button" disabled>上傳並更新靈堂照片</button>
+    </section>
   </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
