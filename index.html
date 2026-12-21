@@ -36,7 +36,7 @@
   <header class="topbar">
     <a class="brand" href="#" aria-label="追思靈堂首頁">
       <span class="brand-seal">蓮</span>
-      <span class="brand-text"><strong>追思靈堂</strong><small>IN MEMORY · A PLACE TO REMEMBER</small></span>
+      <span class="brand-text"><strong>追思靈堂</strong><small>一份思念・一處安放</small></span>
     </a>
     <p class="topbar-motto">以思念相送・願您安息長眠</p>
     <div class="topbar-poem">生如夏花，逝如秋葉，<br>願您在另一個世界，依然安好。</div>
@@ -46,12 +46,12 @@
     <aside class="left-dock">
       <section class="glass-panel ledger-panel">
         <div class="panel-heading">
-          <div><span class="eyebrow">MEMORIAL REGISTER</span><h2>✿ 奠儀錄</h2></div>
+          <div><span class="eyebrow">奠儀登錄</span><h2>✿ 奠儀錄</h2></div>
           <span class="register-stamp">敬</span>
         </div>
         <div class="ledger-total">
           <span>累計金額</span>
-          <strong id="totalAmount">NT$ 0</strong>
+          <strong id="totalAmount">新臺幣 0 元</strong>
         </div>
         <div class="ledger-columns"><span>致意者</span><span>奠儀金額</span></div>
         <div class="ledger-list" id="offeringList" aria-live="polite">
@@ -90,7 +90,7 @@
 
         <section class="host-live-data" aria-label="司儀朗誦資訊">
           <div class="host-info-heading">
-            <span class="eyebrow">THE CEREMONY HOST</span>
+            <span class="eyebrow">追思主持</span>
             <strong>追思司儀</strong>
             <span class="host-live"><i></i> 誦讀席</span>
           </div>
@@ -128,18 +128,18 @@
   </footer>
 
   <dialog id="offeringDialog" class="memorial-dialog">
-    <div class="dialog-heading"><div><span class="eyebrow">A TOKEN OF CONDOLENCE</span><h2>奠儀白包</h2></div><button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button></div>
+    <div class="dialog-heading"><div><span class="eyebrow">奠儀心意</span><h2>奠儀白包</h2></div><button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button></div>
     <p class="dialog-intro">留下姓名與金額，將這份心意記入奠儀錄。</p>
     <form id="offeringForm" class="dialog-form">
       <label class="field"><span>致意者姓名</span><input id="offeringName" name="name" type="text" maxlength="50" placeholder="請輸入姓名" autocomplete="name" required></label>
-      <label class="field"><span>奠儀金額 <small>新臺幣</small></span><div class="amount-input"><span>NT$</span><input id="offeringAmount" name="amount" type="number" min="1" max="10000000" step="1" placeholder="請填寫金額" inputmode="numeric" required></div></label>
+      <label class="field"><span>奠儀金額 <small>新臺幣</small></span><div class="amount-input"><span>新臺幣</span><input id="offeringAmount" name="amount" type="number" min="1" max="10000000" step="1" placeholder="請填寫金額" inputmode="numeric" required></div></label>
       <p class="form-note">送出後，姓名與金額將公開顯示於奠儀錄；此處僅作紀錄，不進行線上收款。</p>
       <button class="dialog-submit" id="offeringSubmit" type="submit">送上白包心意</button>
     </form>
   </dialog>
 
   <dialog id="storyDialog" class="memorial-dialog">
-    <div class="dialog-heading"><div><span class="eyebrow">LIFE & MEMORIES</span><h2>分享生前故事</h2></div><button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button></div>
+    <div class="dialog-heading"><div><span class="eyebrow">生平故事</span><h2>分享生前故事</h2></div><button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button></div>
     <p class="dialog-intro">寫下一段珍貴的回憶，讓主持人為大家誦讀。</p>
     <form id="storyForm" class="dialog-form">
       <label class="field"><span>投稿者姓名</span><input id="storyName" type="text" maxlength="50" placeholder="請留下您的姓名" required></label>
@@ -152,7 +152,7 @@
 
   <dialog id="photoDialog" class="memorial-dialog photo-dialog">
     <div class="dialog-heading">
-      <div><span class="eyebrow">MEMORIAL PORTRAIT</span><h2>更換逝者照片</h2></div>
+      <div><span class="eyebrow">追思照片</span><h2>更換逝者照片</h2></div>
       <button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button>
     </div>
     <p class="dialog-intro">照片會同步更新給所有前來追思的訪客。</p>
@@ -171,7 +171,7 @@
       </div>
       <input id="photoFileInput" class="visually-hidden" type="file" accept="image/jpeg,image/png,image/webp">
       <button id="photoChooseButton" class="photo-choose-button" type="button">選擇照片</button>
-      <p class="form-note">支援 JPG、PNG、WebP，單張最大 8 MB；上傳後會取代目前中央照片。</p>
+      <p class="form-note">支援常見圖片格式，單張上限 8 MB；上傳後會取代目前中央照片。</p>
       <button class="dialog-submit" id="photoUploadButton" type="button" disabled>上傳並更新靈堂照片</button>
     </section>
   </dialog>
