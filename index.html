@@ -82,45 +82,30 @@
     </section>
 
     <aside class="right-dock">
-      <section class="host-stage" aria-label="追思司儀與故事誦讀">
-        <div class="host-controls glass-panel">
-          <section class="host-panel">
-            <div class="panel-heading">
-              <div><span class="eyebrow">THE CEREMONY HOST</span><h2>追思司儀</h2></div>
-              <span class="host-live"><i></i> 誦讀席</span>
-            </div>
-            <div class="host-quote"><span>「</span><p id="hostMessage">讓我們靜心聆聽，珍藏每一段曾經的美好。</p><span>」</span></div>
-            <div class="voice-controls">
-              <span class="voice-indicator"><i class="sound-dot"></i><span id="voiceStatus">語音待命</span></span>
-              <button id="readToggle" class="voice-play" type="button" aria-label="開始主持唱念" title="開始主持">▶ 開始唱念</button>
-            </div>
-          </section>
-
-          <section class="story-panel">
-            <div class="panel-heading">
-              <div><span class="eyebrow">LIFE & MEMORIES</span><h2>✿ 生前故事</h2></div>
-              <span class="story-count" id="storyCount">0 則</span>
-            </div>
-            <div class="story-reading">
-              <div class="story-reading-top"><span>此刻分享</span><span id="storyPosition">尚未開始</span></div>
-              <h3 id="currentStoryName">等待第一則故事</h3>
-              <p id="currentStoryText">每一段人生，都值得被好好記得。投稿的回憶將在此呈現，並由主持人依序誦讀。</p>
-              <div class="story-progress"><span id="readingProgress"></span></div>
-              <div class="story-controls">
-                <button id="prevStory" type="button" aria-label="上一則故事">‹</button>
-                <span>追憶故事</span>
-                <button id="nextStory" type="button" aria-label="下一則故事">›</button>
-              </div>
-            </div>
-            <button class="story-submit-open" id="openStoryDialog" type="button">✎ 我要投稿 <span>分享一段回憶　›</span></button>
-          </section>
-        </div>
+      <section class="host-stage" aria-label="追思司儀">
         <figure class="host-figure-wrap">
           <img class="host-figure" src="https://i.meee.com.tw/G66GV4t.webp" alt="追思司儀半身像">
-          <figcaption>追思司儀・陪伴每一段思念</figcaption>
+          <figcaption>追思司儀</figcaption>
         </figure>
+
+        <div class="host-actions" aria-label="司儀功能">
+          <button class="host-action" id="openStoryDialog" type="button">✎ 投稿</button>
+          <button class="host-action" id="readToggle" type="button" aria-label="開始朗誦" title="開始朗誦">▶ 朗誦</button>
+        </div>
+
+        <div class="host-live-data" aria-live="polite">
+          <span id="hostMessage">讓我們靜心聆聽，珍藏每一段曾經的美好。</span>
+          <span id="voiceStatus">語音待命</span>
+          <span id="storyCount">0 則</span>
+          <span id="storyPosition">尚未開始</span>
+          <span id="currentStoryName">等待第一則故事</span>
+          <p id="currentStoryText">投稿的生前故事將在此輪播，主持人會依序誦讀。</p>
+          <div id="readingProgress"></div>
+          <button id="prevStory" type="button" aria-label="上一則故事">上一則</button>
+          <button id="nextStory" type="button" aria-label="下一則故事">下一則</button>
+        </div>
       </section>
-    </aside>
+    </aside>ide>
   </main>
 
   <footer class="bottom-ribbon">
