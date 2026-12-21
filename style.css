@@ -1975,3 +1975,18 @@ body{
     transform:translate(-50%,-50%)!important;
   }
 }
+
+
+/* NEW 16:9 ALTAR PHOTO OPENING — PIXEL MEASURED ALIGNMENT */
+/* Measured against Cka666e.png (1344x756), white portrait opening:
+   x=616..679, y=308..384. Convert that opening to the unchanged 4:3 artboard. */
+.central-photo-frame{
+  position:absolute!important;
+  left:44.44%!important;
+  top:40.74%!important;
+  width:6.35%!important;
+  height:10.05%!important;
+  aspect-ratio:auto!important;
+  transform:none!important;
+  margin:0!important;
+}
