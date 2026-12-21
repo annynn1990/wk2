@@ -2134,10 +2134,12 @@ body{
   height:2.65%!important;
   transform:translate(-50%,-100%)!important;
   transform-origin:50% 100%!important;
-  animation:candleFlameWaver var(--flame-duration,2s) ease-in-out infinite!important;
+  animation:candleFlameBreathing var(--flame-duration,2s) ease-in-out infinite!important;
   animation-delay:var(--flame-delay,0s)!important;
   filter:drop-shadow(0 0 2px rgba(255,186,79,.64)) drop-shadow(0 0 5px rgba(255,135,35,.34))!important;
-  opacity:.92!important;
+  opacity:.92;
+  rotate:0deg;
+  scale:1 1;
 }
 .candle-flame::before{
   content:""!important;
@@ -2159,12 +2161,28 @@ body{
   background:linear-gradient(to top,rgba(255,253,217,.15),rgba(255,250,203,.96) 62%,rgba(255,255,232,.72))!important;
   filter:blur(.35px)!important;
 }
-@keyframes candleFlameWaver{
-  0%,100%{transform:translate(-50%,-100%) rotate(-2deg) scale(.94,1.02);opacity:.82}
-  23%{transform:translate(-50%,-100%) rotate(1.8deg) scale(1.03,.96);opacity:.98}
-  51%{transform:translate(-50%,-100%) rotate(-1deg) scale(.9,1.07);opacity:.88}
-  76%{transform:translate(-50%,-100%) rotate(2.4deg) scale(1.06,.98);opacity:1}
+/* Animate individual transform properties so the fixed positioning
+   transform above never cancels the flame motion. */
+@keyframes candleFlameBreathing{
+  0%,100%{rotate:-2deg;scale:.94 1.04;opacity:.78}
+  18%{rotate:1.5deg;scale:1.03 .97;opacity:.98}
+  39%{rotate:-1deg;scale:.91 1.09;opacity:.86}
+  62%{rotate:2.3deg;scale:1.06 .96;opacity:1}
+  82%{rotate:-1.4deg;scale:.97 1.05;opacity:.9}
+}
+.candle-flame::after{
+  animation:candleFlameCoreBreathing 1.25s ease-in-out infinite alternate!important;
+  transform-origin:50% 100%!important;
+}
+@keyframes candleFlameCoreBreathing{
+  from{scale:.9 .91;opacity:.68}
+  to{scale:1.08 1.12;opacity:1}
 }
 @media(prefers-reduced-motion:reduce){
-  .candle-flame{animation:none!important;opacity:.92!important}
+  .candle-flame{
+    animation-duration:4.8s!important;
+  }
+  .candle-flame::after{
+    animation-duration:3.8s!important;
+  }
 }
