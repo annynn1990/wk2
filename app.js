@@ -49,9 +49,11 @@ function renderIncense() {
   const stack = $("incenseVisualStack");
   if (!stack) return;
 
-  // The altar keeps its fixed 4:3 coordinate plane. The incense bundle is
-  // centered on the censer axis; each stick shares one planting line.
   const mobile = window.matchMedia("(max-width:930px)").matches;
+
+  // Keep the current altar coordinate anchor unchanged until the original
+  // background asset can be visually inspected. Every incense base shares
+  // one fixed planting line; quantity only changes the horizontal spacing.
   stack.style.setProperty("position", "absolute", "important");
   stack.style.setProperty("left", "43.3%", "important");
   stack.style.setProperty("top", "65.8%", "important");
@@ -63,44 +65,40 @@ function renderIncense() {
   stack.style.setProperty("pointer-events", "none", "important");
   stack.replaceChildren();
 
-  // Keep all sticks inside the censer footprint. No extra rows or vertical
-  // offsets: every incense base sits on the same point-line in the burner.
   const visibleIncense = incense.slice(0, 80);
   const count = visibleIncense.length;
   if (!count) return;
 
-  const stackWidth = stack.getBoundingClientRect().width || (mobile ? 150 : 190);
-  // The whole bundle stays within the burner mouth. As the count grows,
-  // increase the spread slowly and shrink each stick below its spacing.
-  const spreadRatio = count === 1 ? 0 : Math.min(0.68, 0.16 + (count - 2) * 0.01);
+  const stackRect = stack.getBoundingClientRect();
+  const stackWidth = stackRect.width || (mobile ? 120 : 180);
+  const stackHeight = stackRect.height || (mobile ? 120 : 150);
+
+  // A compact fan of sticks: no second row, no vertical stagger, and no
+  // artificial minimum width that would make many sticks overlap.
+  const spreadRatio = count === 1 ? 0 : Math.min(0.58, 0.12 + (count - 1) * 0.026);
   const spreadPx = stackWidth * spreadRatio;
   const stepPx = count > 1 ? spreadPx / (count - 1) : 0;
-  const itemWidth = count === 1
-    ? Math.min(15, stackWidth * 0.1)
-    : Math.max(1, Math.min(mobile ? 12 : 15, stepPx * 0.7));
+  const maxImageWidth = count === 1 ? Math.min(18, stackWidth * 0.12) : Math.max(0.55, stepPx * 0.76);
 
   visibleIncense.forEach((item, index) => {
     const wrapper = document.createElement("span");
     wrapper.className = "incense-item is-fallback";
     wrapper.style.setProperty("position", "absolute", "important");
     wrapper.style.setProperty("display", "block", "important");
-    wrapper.style.setProperty("width", itemWidth.toFixed(2) + "px", "important");
+    wrapper.style.setProperty("width", maxImageWidth.toFixed(2) + "px", "important");
     wrapper.style.setProperty("height", "100%", "important");
     wrapper.style.setProperty("bottom", "0", "important");
     wrapper.style.setProperty(
       "left",
-      (count === 1 ? 50 : 50 - (spreadRatio * 50) + (index / (count - 1)) * spreadRatio * 100) + "%",
+      (count === 1 ? 50 : 50 - spreadRatio * 50 + (index / (count - 1)) * spreadRatio * 100) + "%",
       "important"
     );
     wrapper.style.setProperty("transform", "translateX(-50%)", "important");
     wrapper.style.setProperty("overflow", "visible", "important");
-    wrapper.style.setProperty("z-index", String(index + 1), "important");
 
-    const smoke = document.createElement("span");
-    smoke.className = "incense-fallback-smoke";
     const stick = document.createElement("span");
     stick.className = "incense-fallback-stick";
-    wrapper.append(smoke, stick);
+    wrapper.append(stick);
 
     const image = document.createElement("img");
     image.className = "incense-layer";
@@ -112,15 +110,27 @@ function renderIncense() {
     image.style.setProperty("display", "block", "important");
     image.style.setProperty("left", "50%", "important");
     image.style.setProperty("bottom", "0", "important");
-    image.style.setProperty("width", "100%", "important");
-    image.style.setProperty("height", "100%", "important");
+    image.style.setProperty("width", "auto", "important");
+    image.style.setProperty("height", "auto", "important");
+    image.style.setProperty("max-width", "none", "important");
+    image.style.setProperty("max-height", "none", "important");
+    image.style.setProperty("opacity", "0", "important");
     image.style.setProperty("object-fit", "contain", "important");
     image.style.setProperty("object-position", "center bottom", "important");
     image.style.setProperty("transform", "translateX(-50%)", "important");
 
     image.addEventListener("load", () => {
-      if (image.naturalWidth > 0) wrapper.classList.remove("is-fallback");
+      if (!image.naturalWidth || !image.naturalHeight) return;
+      const scale = Math.min(
+        maxImageWidth / image.naturalWidth,
+        (stackHeight * 0.92) / image.naturalHeight
+      );
+      image.style.setProperty("width", (image.naturalWidth * scale).toFixed(2) + "px", "important");
+      image.style.setProperty("height", (image.naturalHeight * scale).toFixed(2) + "px", "important");
+      image.style.setProperty("opacity", "1", "important");
+      wrapper.classList.remove("is-fallback");
     }, { once: true });
+
     image.addEventListener("error", () => {
       image.style.setProperty("display", "none", "important");
       wrapper.classList.add("is-fallback");
@@ -129,6 +139,13 @@ function renderIncense() {
     wrapper.append(image);
     stack.append(wrapper);
   });
+
+  // One subtle shared wisp of smoke above the bundle looks more natural than
+  // repeating a large animated plume on every individual stick.
+  const smoke = document.createElement("span");
+  smoke.className = "incense-stack-smoke";
+  smoke.setAttribute("aria-hidden", "true");
+  stack.append(smoke);
 }
 
 function renderStory() {
