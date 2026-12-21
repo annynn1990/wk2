@@ -578,3 +578,98 @@ body{
   html{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
   body{height:auto;min-height:100vh;overflow-x:hidden;overflow-y:auto;display:block}
 }
+
+
+/* ── Precisely align the replaceable portrait with the blank altar frame ──
+   Reference image: 1500 × 1125.
+   Inner white photo opening: x=647, y=457, w=89, h=103.
+   The frame is viewport-anchored to the same centered cover crop as the body background.
+*/
+@media (min-width:931px){
+  .central-photo-frame{
+    position:fixed !important;
+    z-index:8;
+    left:43.1333vw !important;
+    top:calc(50vh - 7.0333vw) !important;
+    width:5.9333vw !important;
+    height:auto !important;
+    aspect-ratio:89 / 103 !important;
+    transform:none !important;
+    margin:0;
+    pointer-events:auto;
+  }
+  .central-photo-button{
+    width:100%;
+    height:100%;
+    padding:0 !important;
+    border:0 !important;
+    outline:0 !important;
+    border-radius:0 !important;
+    background:transparent !important;
+    box-shadow:none !important;
+    overflow:hidden;
+  }
+  .central-photo-button img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+    background:transparent;
+  }
+  .central-photo-placeholder{
+    inset:0 !important;
+    border:0 !important;
+    background:transparent !important;
+    color:transparent !important;
+    opacity:0;
+    pointer-events:none;
+  }
+  .central-photo-edit{
+    left:50%;
+    bottom:3px;
+    padding:3px 7px;
+    font-size:9px;
+    opacity:0;
+    background:rgba(43,40,36,.82);
+    border:0;
+    border-radius:3px;
+  }
+  .central-photo-button:hover .central-photo-edit,
+  .central-photo-button:focus-visible .central-photo-edit{opacity:1}
+}
+/* When the viewport is narrower than the source photo's 4:3 ratio,
+   background-size:cover is height-limited instead of width-limited. */
+@media (min-width:931px) and (max-aspect-ratio:4/3){
+  .central-photo-frame{
+    left:calc(50vw - 9.1556vh) !important;
+    top:40.6222vh !important;
+    width:7.9111vh !important;
+  }
+}
+/* Keep a usable photo editor on narrow/mobile layouts. */
+@media (max-width:930px){
+  .central-photo-frame{
+    position:absolute;
+    left:50%;
+    top:clamp(98px,11vh,138px);
+    width:clamp(100px,13vw,150px);
+    height:auto;
+    aspect-ratio:89 / 103;
+    transform:translateX(-50%);
+  }
+  .central-photo-button{
+    padding:0;
+    border:0;
+    outline:0;
+    border-radius:0;
+    background:transparent;
+    box-shadow:none;
+  }
+  .central-photo-placeholder{
+    inset:0;
+    opacity:0;
+    border:0;
+    background:transparent;
+  }
+}
