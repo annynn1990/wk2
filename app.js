@@ -49,34 +49,50 @@ function renderIncense() {
   const stack = $("incenseVisualStack");
   if (!stack) return;
 
-  // Lock the censer layer to the altar canvas; this prevents old CSS overrides
-  // from shrinking the items or placing them behind the background.
+  // The altar keeps its fixed 4:3 coordinate plane. The incense bundle is
+  // centered on the censer axis; each stick shares one planting line.
   const mobile = window.matchMedia("(max-width:930px)").matches;
   stack.style.setProperty("position", "absolute", "important");
-  stack.style.setProperty("left", "46.6%", "important");
+  stack.style.setProperty("left", "43.3%", "important");
   stack.style.setProperty("top", "65.8%", "important");
-  stack.style.setProperty("width", mobile ? "19%" : "15%", "important");
+  stack.style.setProperty("width", "14.5%", "important");
   stack.style.setProperty("height", "21%", "important");
   stack.style.setProperty("z-index", "30", "important");
   stack.style.setProperty("display", "block", "important");
   stack.style.setProperty("overflow", "visible", "important");
+  stack.style.setProperty("pointer-events", "none", "important");
   stack.replaceChildren();
 
-  // Render both the supplied incense artwork and a visible CSS stick/smoke fallback.
-  // The fallback is present immediately and is removed only after the artwork loads.
-  incense.slice(0, 80).forEach((item, index) => {
-    const column = index % 7;
-    const row = Math.floor(index / 7);
+  // Keep all sticks inside the censer footprint. No extra rows or vertical
+  // offsets: every incense base sits on the same point-line in the burner.
+  const visibleIncense = incense.slice(0, 80);
+  const count = visibleIncense.length;
+  if (!count) return;
+
+  const stackWidth = stack.getBoundingClientRect().width || (mobile ? 150 : 190);
+  const spreadRatio = count === 1 ? 0 : Math.min(0.5, 0.16 + (count - 2) * 0.019);
+  const spreadPx = stackWidth * spreadRatio;
+  const stepPx = count > 1 ? spreadPx / (count - 1) : 0;
+  const itemWidth = count === 1
+    ? Math.min(15, stackWidth * 0.1)
+    : Math.max(2.2, Math.min(mobile ? 12 : 15, stepPx * 0.82));
+
+  visibleIncense.forEach((item, index) => {
     const wrapper = document.createElement("span");
     wrapper.className = "incense-item is-fallback";
     wrapper.style.setProperty("position", "absolute", "important");
     wrapper.style.setProperty("display", "block", "important");
-    wrapper.style.setProperty("width", mobile ? "18px" : "22px", "important");
+    wrapper.style.setProperty("width", itemWidth.toFixed(2) + "px", "important");
     wrapper.style.setProperty("height", "100%", "important");
-    wrapper.style.setProperty("bottom", (Math.min(row, 8) * 2.8) + "%", "important");
-    wrapper.style.setProperty("left", (12 + column * 12.6) + "%", "important");
+    wrapper.style.setProperty("bottom", "0", "important");
+    wrapper.style.setProperty(
+      "left",
+      (count === 1 ? 50 : 50 - (spreadRatio * 50) + (index / (count - 1)) * spreadRatio * 100) + "%",
+      "important"
+    );
     wrapper.style.setProperty("transform", "translateX(-50%)", "important");
     wrapper.style.setProperty("overflow", "visible", "important");
+    wrapper.style.setProperty("z-index", String(index + 1), "important");
 
     const smoke = document.createElement("span");
     smoke.className = "incense-fallback-smoke";
