@@ -1624,11 +1624,6 @@ body{
   background-position:center center!important;
   background-size:cover!important;
 }
-.altar-background-image{
-  content:url("https://i.meee.com.tw/Cka666e.png");
-  object-fit:fill!important;
-}
-
 /* Incense: enlarge the censer overlay and guarantee a visible image/fallback. */
 .incense-visual-stack{
   position:absolute!important;
@@ -1934,5 +1929,49 @@ body{
   }
   .incense-item{
     width:clamp(13px,3.4vw,23px)!important;
+  }
+}
+
+
+/* RESTORE ORIGINAL 4:3 ALTAR COORDINATE PLANE */
+/* Keep the old 4:3 coordinate plane used by the correctly aligned portrait.
+   The new background is simply wider than this plane and extends equally left/right. */
+.memorial-artboard{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:min(100vw,133.333svh)!important;
+  height:min(100svh,75vw)!important;
+  aspect-ratio:4 / 3!important;
+  transform:translate(-50%,-50%)!important;
+  overflow:visible!important;
+}
+.altar-background-image{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  width:auto!important;
+  height:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:translate(-50%,-50%)!important;
+}
+@media(max-width:930px){
+  .memorial-artboard{
+    width:133.333svh!important;
+    height:100svh!important;
+    left:50%!important;
+    top:0!important;
+    transform:translateX(-50%)!important;
+  }
+  .altar-background-image{
+    left:50%!important;
+    top:50%!important;
+    width:auto!important;
+    height:100%!important;
+    transform:translate(-50%,-50%)!important;
   }
 }
