@@ -68,6 +68,11 @@ function renderIncense() {
     image.addEventListener("error", () => {
       wrapper.classList.add("is-fallback");
       image.hidden = true;
+      const smoke = document.createElement("span");
+      smoke.className = "incense-fallback-smoke";
+      const stick = document.createElement("span");
+      stick.className = "incense-fallback-stick";
+      wrapper.append(smoke, stick);
     }, { once: true });
     wrapper.append(image);
     stack.append(wrapper);
