@@ -1849,3 +1849,90 @@ body{
   .host-action{flex:1 1 0!important;width:auto!important;min-height:40px!important}
   .host-action-label{opacity:1!important;width:auto!important;margin-left:7px!important}
 }
+
+
+/* INTRINSIC BACKGROUND RATIO + GUARANTEED VISIBLE INCENSE */
+/* The image element and artboard share the source image's true aspect ratio.
+   Side areas are filled by the existing blurred backdrop, never by stretching. */
+.memorial-artboard{
+  overflow:visible!important;
+}
+.altar-background-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+}
+
+/* Every stored incense record gets a visible vertical stick before its image loads. */
+.incense-visual-stack{
+  position:absolute!important;
+  left:46.6%!important;
+  top:65.8%!important;
+  width:15%!important;
+  height:21%!important;
+  display:block!important;
+  overflow:visible!important;
+  z-index:30!important;
+  pointer-events:none!important;
+}
+.incense-item{
+  position:absolute!important;
+  display:block!important;
+  width:clamp(15px,1.55vw,25px)!important;
+  height:100%!important;
+  bottom:0!important;
+  transform:translateX(-50%)!important;
+  overflow:visible!important;
+}
+.incense-item.is-fallback .incense-fallback-stick{
+  position:absolute!important;
+  display:block!important;
+  left:50%!important;
+  bottom:0!important;
+  width:3px!important;
+  height:86%!important;
+  transform:translateX(-50%)!important;
+  border-radius:3px!important;
+  background:linear-gradient(90deg,#662519 0%,#e6c18b 48%,#7b2d20 100%)!important;
+  box-shadow:0 0 5px rgba(30,14,7,.72)!important;
+  opacity:1!important;
+}
+.incense-item.is-fallback .incense-fallback-smoke{
+  position:absolute!important;
+  display:block!important;
+  left:50%!important;
+  bottom:78%!important;
+  width:22px!important;
+  height:38px!important;
+  transform:translateX(-50%)!important;
+  border-left:2px solid rgba(250,248,240,.94)!important;
+  border-radius:50%!important;
+  filter:blur(1px)!important;
+  opacity:.82!important;
+  animation:incenseSmoke 3s ease-in-out infinite!important;
+}
+.incense-layer{
+  position:absolute!important;
+  display:block!important;
+  left:50%!important;
+  bottom:0!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center bottom!important;
+  transform:translateX(-50%)!important;
+  opacity:1!important;
+  visibility:visible!important;
+  filter:drop-shadow(0 2px 4px rgba(18,10,5,.72))!important;
+}
+@media(max-width:930px){
+  .incense-visual-stack{
+    width:19%!important;
+    height:21%!important;
+  }
+  .incense-item{
+    width:clamp(13px,3.4vw,23px)!important;
+  }
+}
