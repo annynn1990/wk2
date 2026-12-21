@@ -2023,3 +2023,19 @@ body{
 .host-live-data .story-progress span{
   background:#839477!important;
 }
+
+
+/* INCENSE FINAL ANCHOR — single tight bundle on the censer */
+.incense-visual-stack{
+  left:43.3%!important;
+  top:65.8%!important;
+  width:14.5%!important;
+  height:21%!important;
+  z-index:30!important;
+  overflow:visible!important;
+  pointer-events:none!important;
+}
+.incense-item{
+  bottom:0!important;
+  transform:translateX(-50%)!important;
+}
