@@ -251,3 +251,167 @@ button{cursor:pointer}
   .central-photo-placeholder small{font-size:9px}
   .central-photo-edit{opacity:1;font-size:8px;padding:4px 7px;bottom:4px}
 }
+
+
+/* ── Memorial hall: quiet, dignified colour revision ── */
+:root{
+  --gold:#948777;
+  --gold-deep:#6f6255;
+  --ink:#342f2b;
+  --cream:#efede8;
+  --cream-soft:rgba(241,238,232,.95);
+  --muted:#82796f;
+}
+body{
+  color:var(--ink);
+  background:
+    linear-gradient(90deg,rgba(28,26,24,.76) 0%,rgba(35,32,29,.45) 23%,rgba(47,43,39,.20) 50%,rgba(35,32,29,.45) 76%,rgba(28,26,24,.76) 100%),
+    linear-gradient(0deg,rgba(25,23,21,.60),rgba(39,35,31,.16) 35%,rgba(39,35,31,.25)),
+    linear-gradient(180deg,rgba(65,60,54,.16),rgba(65,60,54,.16)),
+    url("./assets/altar-scene.webp") center center/cover fixed no-repeat,
+    #292622;
+}
+.topbar{color:#eee9e0}
+.brand-seal{border-color:rgba(210,201,188,.62);color:#e4ddd2;box-shadow:0 0 0 4px rgba(190,180,166,.08)}
+.brand-text strong{color:#f0ece5;text-shadow:0 2px 8px rgba(15,13,12,.72)}
+.brand-text small,.topbar-motto,.topbar-poem{color:#ded7cd;text-shadow:0 2px 8px rgba(15,13,12,.78)}
+.glass-panel{
+  background:rgba(239,237,232,.95);
+  border-color:rgba(210,204,194,.92);
+  box-shadow:0 10px 30px rgba(17,15,13,.25),inset 0 1px 0 rgba(255,255,255,.72);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+}
+.panel-heading h2{color:#49423b}
+.eyebrow{color:#81766b}
+.register-stamp{border-color:#a69b8d;color:#766b60}
+.ledger-total{
+  background:rgba(205,199,189,.25);
+  border-color:rgba(151,140,126,.24);
+  color:#655c52;
+}
+.ledger-total strong,.ledger-bottom #offeringCount{color:#655b50}
+.ledger-columns{border-color:rgba(139,129,116,.30);color:#746b61}
+.ledger-list{scrollbar-color:#aaa095 transparent}
+.ledger-entry{border-color:rgba(139,129,116,.17);color:#514a43}
+.ledger-entry strong{color:#6e6256}
+.ledger-bottom,.empty-state{color:#8a8177}
+.empty-symbol{color:#9b9083}
+.action-tile{
+  border-color:rgba(205,199,189,.9);
+  background:rgba(239,237,232,.94);
+  box-shadow:0 8px 22px rgba(18,16,14,.20);
+}
+.action-tile:hover{background:rgba(247,245,240,.97)}
+.action-symbol{
+  border-color:rgba(130,119,105,.48);
+  color:#6c6258;
+  background:rgba(255,255,255,.20);
+}
+.action-copy strong{color:#494139}
+.action-copy small{color:#81776d}
+.action-copy b{
+  color:#f1eee8;
+  background:#62584f;
+}
+.action-copy b span{color:#e1dbd1}
+.incense-total{color:#e3ded5;text-shadow:0 2px 8px rgba(20,18,16,.82)}
+.incense-total span,.incense-total strong{color:#e2d9cb}
+.center-caption{color:#eee9df;text-shadow:0 2px 8px rgba(16,14,12,.9)}
+.caption-line{background:#c6bbae;opacity:.68}
+.host-live{color:#7d746a}
+.host-live i{background:#8d9787;box-shadow:0 0 0 4px rgba(141,151,135,.13)}
+.host-image-wrap{border-color:rgba(139,129,116,.42);background:#625b53}
+.host-image-caption{color:#f0ece5;background:linear-gradient(transparent,rgba(35,31,27,.82))}
+.host-quote{color:#8c8073}
+.host-quote p{color:#71685f}
+.host-quote span{color:#a69a8d}
+.voice-controls{border-color:rgba(139,129,116,.25)}
+.voice-indicator{color:#81776d}
+.sound-dot{background:#8e9788;box-shadow:0 0 0 4px rgba(142,151,136,.14)}
+.voice-play{
+  background:#62584f;
+  color:#f2eee7;
+  box-shadow:0 3px 9px rgba(45,39,33,.17);
+}
+.voice-play:hover{filter:brightness(1.08)}
+.story-count{border-color:rgba(135,124,110,.35);color:#766b60}
+.story-reading{border-color:rgba(139,129,116,.22);background:rgba(250,248,244,.62)}
+.story-reading-top,.story-controls{color:#897f74}
+.story-reading h3{color:#494139}
+.story-reading>p{color:#70675e}
+.story-progress{background:rgba(137,126,111,.22)}
+.story-progress span{background:#8c8072}
+.story-controls button{border-color:rgba(139,129,116,.38);background:#f1eee8;color:#665c52}
+.story-submit-open{
+  background:#5f554c;
+  color:#f0ece5;
+}
+.story-submit-open span{color:#d7cfc3}
+.bottom-ribbon{
+  border-color:rgba(196,188,176,.47);
+  background:rgba(42,39,36,.83);
+  color:#e9e4dc;
+  box-shadow:0 8px 22px rgba(13,12,11,.24);
+}
+.footer-lotus{color:#c5bbae}
+.bottom-ribbon p span{color:#c5bbae}
+.bottom-ribbon small{color:#cfc8bd}
+.memorial-dialog{
+  border-color:#bcb2a5;
+  background:#f1eee8;
+  color:#3f3933;
+  box-shadow:0 25px 80px rgba(0,0,0,.48);
+}
+.memorial-dialog::backdrop{background:rgba(20,18,16,.72)}
+.dialog-heading h2{color:#494139}
+.dialog-close{border-color:#c9c1b6;background:#f8f6f2;color:#665c52}
+.dialog-intro{color:#81776c}
+.field{color:#62594f}
+.field>span small,.field-hint{color:#93897e}
+.field input,.field textarea,.amount-input{
+  border-color:#d3ccc1;
+  background:#faf9f6;
+  color:#403a34;
+}
+.field input:focus,.field textarea:focus{
+  border-color:#928576;
+  box-shadow:0 0 0 3px rgba(146,133,118,.13);
+}
+.form-note{color:#8b8278}
+.dialog-submit{
+  background:#62584f;
+  color:#f3efe8;
+}
+.photo-dialog-status{color:#786d62}
+.photo-upload-preview{border-color:#b9afa2;background:#e9e6df;color:#857b70}
+.photo-choose-button{border-color:#b9afa2;background:#f7f5f0;color:#665c52}
+.toast{background:#39342f;color:#f0ece5}
+.toast.is-error{background:#744e47}
+.central-photo-button{
+  border-color:rgba(189,179,164,.94);
+  outline-color:rgba(245,242,235,.78);
+  background:linear-gradient(145deg,#f1eee8,#b9afa2 48%,#e5e0d7);
+  box-shadow:0 2px 13px rgba(18,16,14,.48),inset 0 0 0 2px rgba(255,255,255,.30);
+}
+.central-photo-placeholder{
+  color:#655b51;
+  background:linear-gradient(145deg,rgba(242,239,233,.97),rgba(218,213,204,.96));
+  border-color:rgba(130,119,106,.50);
+}
+.central-photo-placeholder small{color:#81776d}
+.central-photo-edit{
+  border-color:rgba(230,224,214,.58);
+  color:#f1eee8;
+  background:rgba(55,50,45,.88);
+}
+.photo-dialog-status{color:#786f65}
+@media(max-width:640px){
+  body{
+    background:
+      linear-gradient(180deg,rgba(36,33,30,.28),rgba(36,33,30,.48)),
+      url("./assets/altar-scene.webp") center top/auto 100vh scroll no-repeat,
+      #292622;
+    background-attachment:scroll;
+  }
+}
