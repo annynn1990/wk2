@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171613">
+  <meta name="theme-color" content="#3b2413">
   <meta name="description" content="以一炷清香、一封白包與一段故事，寄託對逝者的思念。">
   <title>追思靈堂｜以思念相送</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,192 +14,119 @@
   <script type="module" src="./app.js"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
-  <header class="site-header">
+  <header class="topbar">
     <a class="brand" href="#" aria-label="追思靈堂首頁">
-      <span class="brand-mark"><span></span><span></span><span></span></span>
-      <span class="brand-copy">
-        <strong>追思靈堂</strong>
-        <small>IN MEMORY · A PLACE TO REMEMBER</small>
-      </span>
+      <span class="brand-seal">蓮</span>
+      <span class="brand-text"><strong>追思靈堂</strong><small>IN MEMORY · A PLACE TO REMEMBER</small></span>
     </a>
-    <div class="header-note"><span class="live-dot"></span> 一處安放思念的地方</div>
+    <p class="topbar-motto">以思念相送・願您安息長眠</p>
+    <div class="topbar-poem">生如夏花，逝如秋葉，<br>願您在另一個世界，依然安好。</div>
   </header>
 
-  <main class="page-shell">
-    <section class="intro">
-      <div class="intro-kicker"><span></span> REMEMBRANCE HALL <span></span></div>
-      <h1>思念不語，<em>香火長明。</em></h1>
-      <p>獻上一炷清香，留下一份心意，讓每一段珍貴的回憶，都有人聆聽。</p>
-    </section>
-
-    <section class="hall-grid" aria-label="追思靈堂">
-      <aside class="ledger-panel panel">
+  <main class="memorial-layout">
+    <aside class="left-dock">
+      <section class="glass-panel ledger-panel">
         <div class="panel-heading">
-          <div>
-            <div class="eyebrow">MEMORIAL REGISTER</div>
-            <h2>奠儀錄</h2>
-          </div>
-          <span class="heading-icon" aria-hidden="true">冊</span>
+          <div><span class="eyebrow">MEMORIAL REGISTER</span><h2>✿ 奠儀錄</h2></div>
+          <span class="register-stamp">敬</span>
         </div>
-        <div class="ledger-summary">
-          <div class="summary-cell">
-            <span>累計奠儀</span>
-            <strong id="totalAmount">NT$ 0</strong>
-          </div>
-          <div class="summary-cell summary-count">
-            <span>登記筆數</span>
-            <strong id="offeringCount">0 <small>筆</small></strong>
-          </div>
+        <div class="ledger-total">
+          <span>累計金額</span>
+          <strong id="totalAmount">NT$ 0</strong>
         </div>
-        <div class="ledger-caption">
-          <span>致意者</span>
-          <span>奠儀金額</span>
-        </div>
+        <div class="ledger-columns"><span>致意者</span><span>奠儀金額</span></div>
         <div class="ledger-list" id="offeringList" aria-live="polite">
           <div class="empty-state compact"><span class="empty-symbol">簿</span><p>尚無奠儀登記</p><small>每一份心意，都會被妥善記下。</small></div>
         </div>
-        <div class="panel-footnote"><span class="tiny-seal">敬</span> 名冊僅供追思紀錄，不代表線上收款。</div>
-      </aside>
+        <div class="ledger-bottom"><span id="offeringCount">0 <small>筆</small></span><span>感謝每一份心意</span></div>
+      </section>
 
-      <section class="altar-column">
-        <div class="altar-card panel">
-          <div class="altar-topline"><span>THE MEMORIAL ALTAR</span><span class="altar-status"><i></i> 清香常在</span></div>
-          <div class="altar-scene">
-            <div class="scene-halo"></div>
-            <div class="smoke smoke-a"></div>
-            <div class="smoke smoke-b"></div>
-            <div class="smoke smoke-c"></div>
-            <div class="memorial-tablet">
-              <span class="tablet-small">永懷追思</span>
-              <strong>音容宛在</strong>
-              <span class="tablet-bottom">思念長存 · 德澤流芳</span>
-            </div>
-            <div class="incense-bowl">
-              <div class="incense-stick stick-one"></div>
-              <div class="incense-stick stick-two"></div>
-              <div class="incense-stick stick-three"></div>
-              <div class="bowl-rim"></div>
-              <div class="bowl-body"><span>福</span></div>
-              <div class="bowl-foot"></div>
-            </div>
-            <div class="candles">
-              <div class="candle candle-left"><i></i><b></b></div>
-              <div class="candle candle-right"><i></i><b></b></div>
-            </div>
-            <div class="altar-surface"></div>
-          </div>
-          <div class="altar-caption">
-            <span class="caption-ornament">✦</span>
-            <p>一炷清香寄心意，一念追思念故人。</p>
-            <span class="caption-ornament">✦</span>
-          </div>
-          <div class="incense-action">
-            <div class="incense-copy">
-              <strong>敬上一炷香</strong>
-              <span>以清香寄託思念與祝禱</span>
-            </div>
-            <button class="btn btn-gold" id="incenseButton" type="button">
-              <span class="btn-icon">香</span> 捻香致意 <span class="btn-arrow">↗</span>
-            </button>
-          </div>
-          <div class="incense-count"><span class="count-flame">✦</span> 已有 <strong id="incenseCount">0</strong> 份清香心意</div>
+      <section class="quick-actions">
+        <button class="action-tile incense-tile" id="incenseButton" type="button">
+          <span class="action-symbol">香</span>
+          <span class="action-copy"><strong>捻香祈福</strong><small>點燃一炷香，為逝者祈福</small><b>立即捻香 <span>›</span></b></span>
+        </button>
+        <button class="action-tile offering-tile" id="openOfferingDialog" type="button">
+          <span class="action-symbol">奠</span>
+          <span class="action-copy"><strong>奠儀白包</strong><small>留下姓名與金額，寄託心意</small><b>填寫白包 <span>›</span></b></span>
+        </button>
+      </section>
+      <div class="incense-total"><span>✧</span> 已有 <strong id="incenseCount">0</strong> 份清香心意</div>
+    </aside>
+
+    <section class="center-air" aria-label="靈堂祭壇">
+      <div class="center-caption">
+        <span class="caption-line"></span>
+        <p>一炷清香寄心意，一念追思念故人。</p>
+        <span class="caption-line"></span>
+      </div>
+    </section>
+
+    <aside class="right-dock">
+      <section class="glass-panel host-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">THE CEREMONY HOST</span><h2>追思主持人</h2></div>
+          <span class="host-live"><i></i> 誦讀席</span>
         </div>
-
-        <div class="envelope-panel panel">
-          <div class="envelope-heading">
-            <div>
-              <div class="eyebrow">A TOKEN OF CONDOLENCE</div>
-              <h2>奠儀白包</h2>
-              <p>留下姓名與金額，將這份心意記入奠儀錄。</p>
-            </div>
-            <div class="envelope-art" aria-hidden="true"><span>奠</span></div>
-          </div>
-          <form id="offeringForm" class="offering-form">
-            <label class="field">
-              <span>致意者姓名</span>
-              <input id="offeringName" name="name" type="text" maxlength="50" placeholder="請輸入姓名" autocomplete="name" required>
-            </label>
-            <label class="field">
-              <span>奠儀金額 <small>新臺幣</small></span>
-              <div class="amount-input"><span>NT$</span><input id="offeringAmount" name="amount" type="number" min="1" max="10000000" step="1" placeholder="請填寫金額" inputmode="numeric" required></div>
-            </label>
-            <div class="form-consent"><span class="check-mark">✓</span> 送出後，姓名與金額將公開顯示於奠儀錄。</div>
-            <button class="btn btn-outline" id="offeringSubmit" type="submit">送上白包心意 <span>→</span></button>
-          </form>
+        <div class="host-image-wrap">
+          <img src="./assets/host-portrait.webp" alt="身著典雅禮服、手持追思文稿的主持人">
+          <div class="host-image-caption">追思司儀・陪伴每一段思念</div>
+        </div>
+        <div class="host-quote"><span>「</span><p id="hostMessage">讓我們靜心聆聽，珍藏每一段曾經的美好。</p><span>」</span></div>
+        <div class="voice-controls">
+          <span class="voice-indicator"><i class="sound-dot"></i><span id="voiceStatus">語音待命</span></span>
+          <button id="readToggle" class="voice-play" type="button" aria-label="開始主持誦讀" title="開始主持">▶ 開始誦讀</button>
         </div>
       </section>
 
-      <aside class="host-column">
-        <section class="host-panel panel">
-          <div class="panel-heading host-heading">
-            <div>
-              <div class="eyebrow">THE CEREMONY HOST</div>
-              <h2>追思主持人</h2>
-            </div>
-            <span class="host-live"><i></i> 誦讀席</span>
+      <section class="glass-panel story-panel">
+        <div class="panel-heading">
+          <div><span class="eyebrow">LIFE & MEMORIES</span><h2>✿ 生前故事</h2></div>
+          <span class="story-count" id="storyCount">0 則</span>
+        </div>
+        <div class="story-reading">
+          <div class="story-reading-top"><span>此刻分享</span><span id="storyPosition">尚未開始</span></div>
+          <h3 id="currentStoryName">等待第一則故事</h3>
+          <p id="currentStoryText">每一段人生，都值得被好好記得。投稿的回憶將在此呈現，並由主持人依序誦讀。</p>
+          <div class="story-progress"><span id="readingProgress"></span></div>
+          <div class="story-controls">
+            <button id="prevStory" type="button" aria-label="上一則故事">‹</button>
+            <span>追憶故事</span>
+            <button id="nextStory" type="button" aria-label="下一則故事">›</button>
           </div>
-          <div class="host-portrait-wrap">
-            <div class="portrait-halo"></div>
-            <div class="host-portrait">
-              <div class="portrait-head"><span class="portrait-hair"></span><span class="portrait-face"></span></div>
-              <div class="portrait-body"><span class="portrait-collar"></span></div>
-            </div>
-            <div class="host-nameplate"><strong>司儀</strong><span>追思禮生</span></div>
-          </div>
-          <div class="host-greeting">
-            <span class="quote-mark">「</span>
-            <p id="hostMessage">讓我們靜心聆聽，珍藏每一段曾經的美好。</p>
-            <span class="quote-mark quote-end">」</span>
-          </div>
-          <div class="reading-card">
-            <div class="reading-top"><span><i class="sound-dot"></i> 正在誦讀</span><span id="storyPosition">尚未開始</span></div>
-            <h3 id="currentStoryName">等待第一則故事</h3>
-            <p id="currentStoryText">投稿的生前故事將在此輪播，主持人會依序為大家誦讀。</p>
-            <div class="reading-progress"><span id="readingProgress"></span></div>
-            <div class="reading-controls">
-              <button id="prevStory" class="control-btn" type="button" aria-label="上一則故事" title="上一則">↶</button>
-              <button id="readToggle" class="control-btn control-play" type="button" aria-label="開始主持誦讀" title="開始主持">▶</button>
-              <button id="nextStory" class="control-btn" type="button" aria-label="下一則故事" title="下一則">↷</button>
-              <span class="voice-label" id="voiceStatus">語音待命</span>
-            </div>
-          </div>
-        </section>
-
-        <section class="story-panel panel">
-          <div class="panel-heading story-heading">
-            <div>
-              <div class="eyebrow">LIFE & MEMORIES</div>
-              <h2>生前故事</h2>
-            </div>
-            <span class="story-count" id="storyCount">0 則</span>
-          </div>
-          <p class="story-intro">每一段人生，都值得被好好記得。歡迎寫下回憶，讓主持人為大家讀出這份思念。</p>
-          <form id="storyForm" class="story-form">
-            <label class="field">
-              <span>投稿者姓名</span>
-              <input id="storyName" type="text" maxlength="50" placeholder="請留下您的姓名" required>
-            </label>
-            <label class="field">
-              <span>想分享的故事</span>
-              <textarea id="storyContent" rows="4" maxlength="2000" placeholder="寫下一段珍貴的回憶……" required></textarea>
-              <small class="field-hint"><span id="storyLength">0</span> / 2000 字</small>
-            </label>
-            <div class="form-consent"><span class="check-mark">✓</span> 投稿內容將公開輪播並由主持人語音誦讀。</div>
-            <button class="btn btn-story" id="storySubmit" type="submit">送出故事 <span>✧</span></button>
-          </form>
-        </section>
-      </aside>
-    </section>
-
-    <footer class="site-footer">
-      <div class="footer-line"></div>
-      <p>以思念為燈，以回憶為路。</p>
-      <small>此頁面為線上追思紀錄空間 · 所有金額僅供登記，並不進行金流交易</small>
-    </footer>
+        </div>
+        <button class="story-submit-open" id="openStoryDialog" type="button">✎ 我要投稿 <span>分享一段回憶　›</span></button>
+      </section>
+    </aside>
   </main>
+
+  <footer class="bottom-ribbon">
+    <div class="footer-lotus">✿</div>
+    <p>追思會進行中 <span>・</span> 感謝您的參與與祝福</p>
+    <small>以思念為燈，以回憶為路</small>
+  </footer>
+
+  <dialog id="offeringDialog" class="memorial-dialog">
+    <div class="dialog-heading"><div><span class="eyebrow">A TOKEN OF CONDOLENCE</span><h2>奠儀白包</h2></div><button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button></div>
+    <p class="dialog-intro">留下姓名與金額，將這份心意記入奠儀錄。</p>
+    <form id="offeringForm" class="dialog-form">
+      <label class="field"><span>致意者姓名</span><input id="offeringName" name="name" type="text" maxlength="50" placeholder="請輸入姓名" autocomplete="name" required></label>
+      <label class="field"><span>奠儀金額 <small>新臺幣</small></span><div class="amount-input"><span>NT$</span><input id="offeringAmount" name="amount" type="number" min="1" max="10000000" step="1" placeholder="請填寫金額" inputmode="numeric" required></div></label>
+      <p class="form-note">送出後，姓名與金額將公開顯示於奠儀錄；此處僅作紀錄，不進行線上收款。</p>
+      <button class="dialog-submit" id="offeringSubmit" type="submit">送上白包心意</button>
+    </form>
+  </dialog>
+
+  <dialog id="storyDialog" class="memorial-dialog">
+    <div class="dialog-heading"><div><span class="eyebrow">LIFE & MEMORIES</span><h2>分享生前故事</h2></div><button class="dialog-close" type="button" data-dialog-close aria-label="關閉">×</button></div>
+    <p class="dialog-intro">寫下一段珍貴的回憶，讓主持人為大家誦讀。</p>
+    <form id="storyForm" class="dialog-form">
+      <label class="field"><span>投稿者姓名</span><input id="storyName" type="text" maxlength="50" placeholder="請留下您的姓名" required></label>
+      <label class="field"><span>想分享的故事</span><textarea id="storyContent" rows="5" maxlength="2000" placeholder="寫下一段珍貴的回憶……" required></textarea><small class="field-hint"><span id="storyLength">0</span> / 2000 字</small></label>
+      <p class="form-note">投稿內容將公開展示並由主持人語音誦讀。</p>
+      <button class="dialog-submit" id="storySubmit" type="submit">送出故事</button>
+    </form>
+  </dialog>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>

@@ -128,6 +128,7 @@ $("offeringForm").addEventListener("submit", async (event) => {
   $("offeringSubmit").disabled = false;
   if (error) return toast("白包登記失敗，請稍後再試。", true);
   $("offeringForm").reset();
+  $("offeringDialog").close();
   toast("心意已登記於奠儀錄。");
 });
 
@@ -143,6 +144,7 @@ $("storyForm").addEventListener("submit", async (event) => {
   if (error) return toast("故事投稿失敗，請稍後再試。", true);
   $("storyForm").reset();
   $("storyLength").textContent = "0";
+  $("storyDialog").close();
   toast("故事已送出，感謝留下珍貴回憶。");
 });
 
@@ -164,6 +166,18 @@ $("nextStory").addEventListener("click", () => {
   currentStory = (currentStory + 1) % stories.length;
   renderStory();
   if (speaking) speakCurrentStory();
+});
+
+
+$("openOfferingDialog").addEventListener("click", () => $("offeringDialog").showModal());
+$("openStoryDialog").addEventListener("click", () => $("storyDialog").showModal());
+document.querySelectorAll("[data-dialog-close]").forEach(button => {
+  button.addEventListener("click", () => button.closest("dialog").close());
+});
+document.querySelectorAll("dialog.memorial-dialog").forEach(dialog => {
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
 });
 
 supabase.channel("memorial-live")
