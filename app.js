@@ -34,8 +34,41 @@ function renderOfferings() {
     : '<div class="empty-state compact"><span class="empty-symbol">簿</span><p>尚無奠儀登記</p><small>每一份心意，都會被妥善記下。</small></div>';
 }
 
+const INCENSE_IMAGE_URL = "https://i.meee.com.tw/VJBIK72.webp";
+const INCENSE_LIFETIME_MS = 8 * 60 * 60 * 1000;
+
 function renderIncense() {
+  const cutoff = Date.now() - INCENSE_LIFETIME_MS;
+  incense = incense.filter(item => {
+    const created = Date.parse(item.created_at || "");
+    return Number.isFinite(created) && created >= cutoff;
+  });
   $("incenseCount").textContent = money(incense.length);
+
+  const stack = $("incenseVisualStack");
+  if (!stack) return;
+  stack.replaceChildren();
+
+  // Render a bounded visual stack for performance while keeping the full 8-hour count.
+  const visibleItems = incense.slice(0, 120);
+  visibleItems.forEach((item, index) => {
+    const column = index % 9;
+    const tier = Math.floor(index / 9);
+    const spread = (column - 4) * 7.2;
+    const rowLift = Math.min(tier, 8) * 7.5;
+    const tilt = ((index * 17) % 13) - 6;
+    const image = document.createElement("img");
+    image.className = "incense-layer";
+    image.src = INCENSE_IMAGE_URL;
+    image.alt = "";
+    image.draggable = false;
+    image.loading = "eager";
+    image.style.left = (50 + spread) + "%";
+    image.style.bottom = rowLift + "%";
+    image.style.transform = `translateX(-50%) rotate(${tilt}deg)`;
+    image.style.zIndex = String(index + 1);
+    stack.append(image);
+  });
 }
 
 function renderStory() {
@@ -60,7 +93,7 @@ function stopReading() {
   clearTimeout(storyTimer);
   storyTimer = null;
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  $("readToggle").textContent = "▶";
+  $("readToggle").textContent = "▶ 開始唱念";
   $("voiceStatus").textContent = "語音待命";
   $("hostMessage").textContent = "讓我們靜心聆聽，珍藏每一段曾經的美好。";
   $("readingProgress").classList.remove("progress-active");
@@ -244,7 +277,7 @@ async function loadAll() {
   const [o, s, i] = await Promise.all([
     supabase.from("memorial_offerings").select("*").order("created_at", { ascending: false }).limit(500),
     supabase.from("memorial_stories").select("*").order("created_at", { ascending: true }).limit(500),
-    supabase.from("memorial_incense").select("id,created_at").order("created_at", { ascending: false }).limit(5000)
+    supabase.from("memorial_incense").select("id,created_at").gte("created_at", new Date(Date.now() - INCENSE_LIFETIME_MS).toISOString()).order("created_at", { ascending: false }).limit(5000)
   ]);
   if (o.error) throw o.error;
   if (s.error) throw s.error;
@@ -301,7 +334,7 @@ $("readToggle").addEventListener("click", () => {
   if (speaking) return stopReading();
   if (!stories.length) return toast("目前還沒有投稿故事。");
   speaking = true;
-  $("readToggle").textContent = "Ⅱ";
+  $("readToggle").textContent = "Ⅱ 停止唱念";
   speakCurrentStory();
 });
 $("prevStory").addEventListener("click", () => {
@@ -352,3 +385,7 @@ loadAll().catch(error => {
   console.error(error);
   toast("雲端資料載入失敗，請確認資料庫設定。", true);
 });
+
+
+// Remove incense offerings from the live display as each reaches the eight-hour limit.
+setInterval(renderIncense, 60 * 1000);
