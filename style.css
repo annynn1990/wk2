@@ -1097,3 +1097,107 @@ body{
     height:10.15%!important;
   }
 }
+
+
+/* ── Final portrait alignment and memorial monochrome treatment ──
+   Measured from the supplied 1500x1125 altar image:
+   blank portrait opening approx. x=641..740, y=452..571.
+*/
+.central-photo-frame{
+  left:42.73%!important;
+  top:40.18%!important;
+  width:6.67%!important;
+  height:10.58%!important;
+  aspect-ratio:auto!important;
+}
+.central-photo-button{
+  border:0!important;
+  padding:0!important;
+  outline:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.central-photo-button img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 35%!important;
+  filter:grayscale(1) contrast(1.08) brightness(.98)!important;
+}
+.central-photo-placeholder{
+  inset:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:rgba(245,244,240,.94)!important;
+  color:#5c5852!important;
+  opacity:1;
+}
+.central-photo-placeholder strong{color:#5c5852}
+.central-photo-placeholder small{color:#77716a}
+
+/*司儀以半身構圖呈現：固定裁切視窗，隱去腰部以下。*/
+.host-figure-wrap{
+  flex:0 0 52%!important;
+  width:52%!important;
+  height:auto!important;
+  aspect-ratio:0.68;
+  min-height:0!important;
+  max-height:52vh!important;
+  align-self:flex-end!important;
+  margin:0 0 0 -12%!important;
+  overflow:hidden!important;
+  display:block!important;
+  position:relative!important;
+  border-radius:0!important;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 84%,rgba(0,0,0,.82) 94%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 84%,rgba(0,0,0,.82) 94%,transparent 100%);
+}
+.host-figure{
+  position:absolute!important;
+  left:50%!important;
+  top:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:50% 7%!important;
+  transform:translateX(-50%)!important;
+  filter:drop-shadow(0 4px 10px rgba(22,19,16,.22))!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+.host-figure-wrap figcaption{
+  right:4px;
+  bottom:5px;
+  z-index:2;
+  font-size:9px;
+}
+
+/* On smaller screens, keep the photo tied to the same original altar coordinates. */
+@media(max-width:930px){
+  .central-photo-frame{
+    left:42.73%!important;
+    top:40.18%!important;
+    width:6.67%!important;
+    height:10.58%!important;
+  }
+  .host-figure-wrap{
+    aspect-ratio:0.68;
+    height:auto!important;
+    min-height:0!important;
+    max-height:440px!important;
+    margin:0!important;
+  }
+  .host-figure{
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:50% 7%!important;
+  }
+}
+@media(max-width:640px){
+  .host-figure-wrap{
+    max-height:360px!important;
+  }
+}
