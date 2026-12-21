@@ -47,17 +47,35 @@ function renderIncense() {
 
   const stack = $("incenseVisualStack");
   if (!stack) return;
+
+  // Inline geometry prevents later theme overrides from collapsing the incense layer.
+  stack.style.setProperty("position", "absolute", "important");
+  stack.style.setProperty("left", "46.6%", "important");
+  stack.style.setProperty("top", "65.8%", "important");
+  stack.style.setProperty("width", window.matchMedia("(max-width:930px)").matches ? "18%" : "14%", "important");
+  stack.style.setProperty("height", "20%", "important");
+  stack.style.setProperty("z-index", "12", "important");
+  stack.style.setProperty("display", "block", "important");
+  stack.style.setProperty("overflow", "visible", "important");
   stack.replaceChildren();
 
-  // Every contribution becomes a visible incense offering; keep the DOM bounded.
+  // Stack the newest offerings over the censer. Each item has a real pixel width,
+  // so percentage rules from older CSS cannot shrink the artwork to a few pixels.
   incense.slice(0, 80).forEach((item, index) => {
     const column = index % 7;
     const row = Math.floor(index / 7);
     const wrapper = document.createElement("span");
     wrapper.className = "incense-item";
-    wrapper.style.left = (50 + (column - 3) * 10) + "%";
-    wrapper.style.bottom = (Math.min(row, 10) * 5.5) + "%";
-    wrapper.style.zIndex = String(index + 1);
+    wrapper.style.cssText = [
+      "position:absolute",
+      "display:block",
+      "width:24px",
+      "height:100%",
+      "bottom:" + (Math.min(row, 8) * 2.8) + "%",
+      "left:" + (12 + column * 12.6) + "%",
+      "transform:translateX(-50%)",
+      "overflow:visible"
+    ].join(";");
 
     const image = document.createElement("img");
     image.className = "incense-layer";
@@ -65,15 +83,31 @@ function renderIncense() {
     image.alt = "";
     image.draggable = false;
     image.decoding = "async";
+    image.style.cssText = [
+      "position:absolute",
+      "display:block",
+      "left:50%",
+      "bottom:0",
+      "width:100%",
+      "height:100%",
+      "object-fit:contain",
+      "object-position:center bottom",
+      "transform:translateX(-50%)",
+      "filter:drop-shadow(0 2px 3px rgba(15,12,9,.7))"
+    ].join(";");
+
     image.addEventListener("error", () => {
+      image.style.setProperty("display", "none", "important");
       wrapper.classList.add("is-fallback");
-      image.hidden = true;
       const smoke = document.createElement("span");
       smoke.className = "incense-fallback-smoke";
+      smoke.style.cssText = "position:absolute;display:block;left:50%;bottom:78%;width:22px;height:38px;transform:translateX(-50%);border-left:2px solid rgba(250,247,238,.95);border-radius:50%;filter:blur(1px);animation:incenseSmoke 3s ease-in-out infinite";
       const stick = document.createElement("span");
       stick.className = "incense-fallback-stick";
+      stick.style.cssText = "position:absolute;display:block;left:50%;bottom:0;width:4px;height:86%;transform:translateX(-50%);border-radius:3px;background:linear-gradient(90deg,#6c291b,#e5c08a 48%,#762d20);box-shadow:0 0 5px rgba(35,18,9,.75)";
       wrapper.append(smoke, stick);
     }, { once: true });
+
     wrapper.append(image);
     stack.append(wrapper);
   });
@@ -96,12 +130,25 @@ function renderStory() {
   $("readingProgress").style.width = `${((currentStory + 1) / stories.length) * 100}%`;
 }
 
+
+function setReadButtonState(icon, label, ariaLabel) {
+  const button = $("readToggle");
+  const iconNode = button?.querySelector(".host-action-icon");
+  const labelNode = button?.querySelector(".host-action-label");
+  if (iconNode) iconNode.textContent = icon;
+  if (labelNode) labelNode.textContent = label;
+  if (button) {
+    button.setAttribute("aria-label", ariaLabel);
+    button.title = ariaLabel;
+  }
+}
+
 function stopReading() {
   speaking = false;
   clearTimeout(storyTimer);
   storyTimer = null;
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-  $("readToggle").textContent = "▶ 朗誦";
+  setReadButtonState("▶", "朗誦", "開始朗誦");
   $("voiceStatus").textContent = "語音待命";
   $("hostMessage").textContent = "讓我們靜心聆聽，珍藏每一段曾經的美好。";
   $("readingProgress").classList.remove("progress-active");
@@ -289,10 +336,14 @@ async function loadAll() {
   ]);
   if (o.error) throw o.error;
   if (s.error) throw s.error;
-  if (i.error) throw i.error;
+  if (i.error) {
+    console.warn("Incense history could not be loaded; live visual offerings remain available:", i.error);
+    incense = [];
+  } else {
+    incense = i.data || [];
+  }
   offerings = o.data || [];
   stories = s.data || [];
-  incense = i.data || [];
   renderOfferings();
   renderStory();
   renderIncense();
@@ -305,22 +356,24 @@ $("incenseButton").addEventListener("click", async () => {
   const label = button.querySelector(".action-copy b");
   const oldLabel = label?.textContent || "立即捻香";
   if (label) label.textContent = "敬香登記中…";
+
+  // Paint the incense first so the visitor sees the offering without waiting for the network.
+  const pending = {
+    id: "local-" + (crypto.randomUUID?.() || Date.now()),
+    created_at: new Date().toISOString(),
+    localPending: true
+  };
+  incense.unshift(pending);
+  renderIncense();
+
   try {
-    // Do not request a returned row: INSERT may be allowed even when SELECT is not.
     const { error } = await supabase.from("memorial_incense").insert({});
     if (error) throw error;
-
-    // Optimistically display the successfully recorded incense immediately.
-    incense.unshift({
-      id: "local-" + (crypto.randomUUID?.() || Date.now()),
-      created_at: new Date().toISOString(),
-      localPending: true
-    });
-    renderIncense();
     toast("已為故人敬上一炷清香。");
   } catch (error) {
-    console.error("Incense registration failed:", error);
-    toast("捻香未能登記，請稍後再試。", true);
+    console.error("Incense database insert failed:", error);
+    // Keep the visible local incense; explain that cross-device sync failed.
+    toast("香火已顯示，但雲端登記未成功，請稍後再試。", true);
   } finally {
     button.disabled = false;
     if (label) label.textContent = oldLabel;
@@ -361,7 +414,7 @@ $("readToggle").addEventListener("click", () => {
   if (speaking) return stopReading();
   if (!stories.length) return toast("目前還沒有投稿故事。");
   speaking = true;
-  $("readToggle").textContent = "Ⅱ 停止";
+  setReadButtonState("Ⅱ", "停止", "停止朗誦");
   speakCurrentStory();
 });
 $("prevStory").addEventListener("click", () => {
