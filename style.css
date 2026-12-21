@@ -415,3 +415,38 @@ body{
     background-attachment:scroll;
   }
 }
+
+
+/* ── User-selected memorial background ── */
+body{
+  background:
+    linear-gradient(90deg,
+      rgba(25,23,21,.58) 0%,
+      rgba(25,23,21,.30) 23%,
+      rgba(25,23,21,.10) 50%,
+      rgba(25,23,21,.30) 77%,
+      rgba(25,23,21,.58) 100%),
+    linear-gradient(0deg,
+      rgba(22,20,18,.48) 0%,
+      rgba(22,20,18,.12) 30%,
+      rgba(22,20,18,.16) 100%),
+    url("https://i.meee.com.tw/rrleGiS.png") center center / cover fixed no-repeat,
+    url("./assets/altar-scene.webp") center center / cover fixed no-repeat,
+    #292622;
+}
+@media (max-width:930px){
+  body{
+    background-position:center center,center center,center center,center center;
+    background-size:cover,cover,cover,cover;
+  }
+}
+@media (max-width:640px){
+  body{
+    background:
+      linear-gradient(180deg,rgba(31,28,25,.28),rgba(31,28,25,.48)),
+      url("https://i.meee.com.tw/rrleGiS.png") center center / cover scroll no-repeat,
+      url("./assets/altar-scene.webp") center center / cover scroll no-repeat,
+      #292622;
+    background-attachment:scroll;
+  }
+}
