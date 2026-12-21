@@ -3,6 +3,59 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 const config = window.MEMORIAL_CONFIG || {};
 const supabase = createClient(config.supabaseUrl, config.supabaseKey);
 const $ = (id) => document.getElementById(id);
+
+/* The replacement artwork is the original altar widened horizontally.
+   Keep the existing 4:3 layout plane, but scale only the portrait's horizontal
+   offset and width against the real image ratio. Its vertical position/height
+   remain exactly as before. */
+function alignCentralPhotoToWidenedBackground() {
+  const background = document.querySelector(".altar-background-image");
+  const frame = document.querySelector(".central-photo-frame");
+  if (!background || !frame || !background.naturalWidth || !background.naturalHeight) return;
+
+  const originalRatio = 4 / 3;
+  const widenedRatio = (background.naturalWidth / background.naturalHeight) / originalRatio;
+  const oldLeft = 42.73;
+  const oldWidth = 6.67;
+  const nextLeft = 50 + (oldLeft - 50) * widenedRatio;
+  const nextWidth = oldWidth * widenedRatio;
+
+  frame.style.setProperty("left", nextLeft.toFixed(4) + "%", "important");
+  frame.style.setProperty("width", nextWidth.toFixed(4) + "%", "important");
+}
+ 
+const memorialBackgroundImage = document.querySelector(".altar-background-image");
+if (memorialBackgroundImage) {
+  const applyPortraitAlignment = () => alignCentralPhotoToWidenedBackground();
+  if (memorialBackgroundImage.complete && memorialBackgroundImage.naturalWidth > 0) {
+    applyPortraitAlignment();
+  } else {
+    memorialBackgroundImage.addEventListener("load", applyPortraitAlignment, { once: true });
+  }
+  window.addEventListener("resize", applyPortraitAlignment, { passive: true });
+}
+
+
+/* The replacement artwork is the original altar widened horizontally.
+   Keep the existing 4:3 layout plane, but scale only the portrait's horizontal
+   offset and width against the real image ratio. Its vertical position/height
+   remain exactly as before. */
+function alignCentralPhotoToWidenedBackground() {
+  const background = document.querySelector(".altar-background-image");
+  const frame = document.querySelector(".central-photo-frame");
+  if (!background || !frame || !background.naturalWidth || !background.naturalHeight) return;
+
+  const originalRatio = 4 / 3;
+  const widenedRatio = (background.naturalWidth / background.naturalHeight) / originalRatio;
+  const oldLeft = 42.73;
+  const oldWidth = 6.67;
+  const nextLeft = 50 + (oldLeft - 50) * widenedRatio;
+  const nextWidth = oldWidth * widenedRatio;
+
+  frame.style.setProperty("left", nextLeft.toFixed(4) + "%", "important");
+  frame.style.setProperty("width", nextWidth.toFixed(4) + "%", "important");
+}
+
 const money = (value) => new Intl.NumberFormat("zh-TW", { maximumFractionDigits: 0 }).format(Number(value || 0));
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 let offerings = [];
